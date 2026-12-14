@@ -2531,8 +2531,8 @@ function renderScreen(screenName) {
 }
 
 function handleOnboardingConsent() {
-  const cb1 = document.getElementById('cbConsent1');
-  const cb2 = document.getElementById('cbConsent2');
+  const cb1 = document.getElementById('consentCb1') || document.getElementById('cbConsent1');
+  const cb2 = document.getElementById('consentCb2') || document.getElementById('cbConsent2');
   if (!cb1 || !cb2 || !cb1.checked || !cb2.checked) {
     alert('Please agree to the screening consent options to continue.');
     return;
