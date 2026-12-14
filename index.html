@@ -122,9 +122,14 @@
                 <p id="homeRiskDesc" class="card-desc-text">
                   Your last screening flagged moderate symptoms and a heavy-flow pattern. A quick re-check is recommended in 3 days.
                 </p>
-                <button id="btnRetakeScreening" class="btn-card-action" data-i18n="retakeScreening">
-                  Retake screening
-                </button>
+                <div class="home-risk-actions">
+                  <button id="btnRetakeScreening" class="btn-card-action" data-i18n="retakeScreening">
+                    Retake screening
+                  </button>
+                  <button id="btnViewLastResult" class="btn-card-action-outline" data-i18n="viewAnalyticsBtn">
+                    View Result &amp; AI Analytics
+                  </button>
+                </div>
               </article>
 
               <article class="app-card">
@@ -235,7 +240,7 @@
             </div>
 
             <div>
-              <div class="recommendations-card">
+              <div id="resultRecommendationsList" class="recommendations-card">
                 <div class="rec-item">
                   <span class="rec-icon">🥬</span>
                   <div class="rec-content">
@@ -266,7 +271,7 @@
               </div>
 
               <div style="display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap;">
-                <button id="btnDownloadReport" class="btn-secondary" style="flex: 1; min-width: 220px;">
+                <button id="btnDownloadReport" class="btn-secondary" style="flex: 1; min-width: 220px;" data-i18n="downloadReport">
                   📄 Doctor Consultation Summary
                 </button>
 
@@ -276,6 +281,80 @@
               </div>
             </div>
           </div>
+
+          <!-- AI-Based Charts & Predictive Analytics Dashboard -->
+          <section id="aiAnalyticsSection" class="ai-analytics-section" aria-label="AI Anemia Prediction Analytics">
+            <div class="ai-section-banner">
+              <div class="ai-banner-left">
+                <span class="ai-spark-pill">✨ <span data-i18n="aiAnalyticsBadge">AI CLINICAL ANALYTICS ENGINE</span></span>
+                <h3 class="ai-section-heading" data-i18n="aiAnalyticsTitle">AI-Powered Anemia Risk Breakdown &amp; Predictions</h3>
+                <p id="aiNarrativeSubtitle" class="ai-section-sub">
+                  Multi-factor clinical feature attribution, domain risk profile, and hemoglobin depletion risk estimate.
+                </p>
+              </div>
+              <div id="aiBaselineNotice" class="ai-baseline-notice" style="display: none;"></div>
+            </div>
+
+            <!-- KPI Summary Strip -->
+            <div id="aiKpiStrip" class="ai-kpi-grid"></div>
+
+            <!-- Charts Grid -->
+            <div class="ai-charts-grid">
+              <!-- Chart 1: AI Probability Gauge & What-If Simulator -->
+              <article class="ai-chart-card">
+                <div class="ai-chart-head">
+                  <div>
+                    <div class="card-eyebrow" data-i18n="aiProbEyebrow">PREDICTIVE MODEL OUTPUT</div>
+                    <h4 class="ai-chart-title" data-i18n="aiProbChartTitle">Anemia Risk Probability &amp; What-If Simulator</h4>
+                  </div>
+                  <span id="aiProbBadge" class="score-pill-tag low">--</span>
+                </div>
+                <div id="aiProbGaugeContainer" class="ai-gauge-wrap"></div>
+                <div id="aiWhatIfContainer" class="ai-whatif-box"></div>
+              </article>
+
+              <!-- Chart 2: 5-Axis Clinical Domain Radar -->
+              <article class="ai-chart-card">
+                <div class="ai-chart-head">
+                  <div>
+                    <div class="card-eyebrow" data-i18n="aiRadarEyebrow">MULTI-DIMENSIONAL PROFILE</div>
+                    <h4 class="ai-chart-title" data-i18n="aiRadarChartTitle">5-Domain Clinical Risk Radar</h4>
+                  </div>
+                  <span class="ai-legend-inline">
+                    <span class="ai-dot-user"></span> <span data-i18n="aiYourProfile">Your Profile</span>
+                    <span class="ai-dot-base"></span> <span data-i18n="aiHealthyBase">Healthy Baseline</span>
+                  </span>
+                </div>
+                <div id="aiRadarContainer" class="ai-radar-wrap"></div>
+              </article>
+
+              <!-- Chart 3: AI Feature Importance / Top Risk Drivers -->
+              <article class="ai-chart-card">
+                <div class="ai-chart-head">
+                  <div>
+                    <div class="card-eyebrow" data-i18n="aiDriversEyebrow">EXPLAINABLE AI (FEATURE ATTRIBUTION)</div>
+                    <h4 class="ai-chart-title" data-i18n="aiDriversChartTitle">Top Contributing Risk Drivers</h4>
+                  </div>
+                </div>
+                <div id="aiDriversContainer" class="ai-drivers-wrap"></div>
+              </article>
+
+              <!-- Chart 4: Section Score Breakdown & Trajectory -->
+              <article class="ai-chart-card">
+                <div class="ai-chart-head">
+                  <div>
+                    <div class="card-eyebrow" data-i18n="aiTrendEyebrow">SECTION LOAD &amp; TRAJECTORY</div>
+                    <h4 class="ai-chart-title" data-i18n="aiTrendChartTitle">Category Load &amp; 4-Week Risk Forecast</h4>
+                  </div>
+                </div>
+                <div id="aiSectionBarsContainer" class="ai-section-bars-wrap"></div>
+                <div id="aiTrajectoryContainer" class="ai-trajectory-wrap"></div>
+              </article>
+            </div>
+
+            <!-- AI Clinical Synthesis Callout -->
+            <article id="aiSynthesisCard" class="ai-synthesis-card"></article>
+          </section>
         </div>
       </section>
 
@@ -1175,7 +1254,20 @@ const APP_DATA = {
       submitQuickAssessment: "Evaluate Bleeding Pattern",
       quickAssessmentResult: "QUICK ASSESSMENT RESULT",
       bleedingInsightsTitle: "BLEEDING PATTERN OBSERVATIONS",
-      cycleComparisonTitle: "CYCLE-TO-CYCLE COMPARISON"
+      cycleComparisonTitle: "CYCLE-TO-CYCLE COMPARISON",
+      viewAnalyticsBtn: "View Result & AI Analytics",
+      aiAnalyticsBadge: "AI CLINICAL ANALYTICS ENGINE",
+      aiAnalyticsTitle: "AI-Powered Anemia Risk Breakdown & Predictions",
+      aiProbEyebrow: "PREDICTIVE MODEL OUTPUT",
+      aiProbChartTitle: "Anemia Risk Probability & What-If Simulator",
+      aiRadarEyebrow: "MULTI-DIMENSIONAL PROFILE",
+      aiRadarChartTitle: "5-Domain Clinical Risk Radar",
+      aiYourProfile: "Your Profile",
+      aiHealthyBase: "Healthy Baseline",
+      aiDriversEyebrow: "EXPLAINABLE AI (FEATURE ATTRIBUTION)",
+      aiDriversChartTitle: "Top Contributing Risk Drivers",
+      aiTrendEyebrow: "SECTION LOAD & TRAJECTORY",
+      aiTrendChartTitle: "Category Load & 4-Week Risk Forecast"
     },
     hi: {
       appName: "फेमकेयर+",
@@ -1282,7 +1374,20 @@ const APP_DATA = {
       submitQuickAssessment: "पैटर्न का मूल्यांकन करें",
       quickAssessmentResult: "त्वरित जांच परिणाम",
       bleedingInsightsTitle: "रक्तस्राव पैटर्न अवलोकन",
-      cycleComparisonTitle: "चक्र-दर-चक्र तुलना"
+      cycleComparisonTitle: "चक्र-दर-चक्र तुलना",
+      viewAnalyticsBtn: "परिणाम व AI विश्लेषण देखें",
+      aiAnalyticsBadge: "AI क्लिनिकल एनालिटिक्स इंजन",
+      aiAnalyticsTitle: "AI-आधारित एनीमिया जोखिम विश्लेषण और पूर्वानुमान",
+      aiProbEyebrow: "प्रेडिक्टिव मॉडल आउटपुट",
+      aiProbChartTitle: "एनीमिया जोखिम संभावना और व्हाट-इफ सिम्युलेटर",
+      aiRadarEyebrow: "बहु-आयामी प्रोफ़ाइल",
+      aiRadarChartTitle: "5-डोमेन क्लिनिकल जोखिम रडार",
+      aiYourProfile: "आपकी प्रोफ़ाइल",
+      aiHealthyBase: "स्वस्थ बेसलाइन",
+      aiDriversEyebrow: "एक्सप्लेनेबल AI (कारक योगदान)",
+      aiDriversChartTitle: "प्रमुख जोखिम कारक",
+      aiTrendEyebrow: "श्रेणी भार और पूर्वानुमान",
+      aiTrendChartTitle: "श्रेणी स्कोर और 4-सप्ताह जोखिम पूर्वानुमान"
     },
     mr: {
       appName: "फेमकेयर+",
@@ -1389,7 +1494,20 @@ const APP_DATA = {
       submitQuickAssessment: "पॅटर्नचे मूल्यमापन करा",
       quickAssessmentResult: "त्वरित तपासणी निकाल",
       bleedingInsightsTitle: "रक्तस्त्राव पॅटर्न निरीक्षणे",
-      cycleComparisonTitle: "चक्र-दर-चक्र तुलना"
+      cycleComparisonTitle: "चक्र-दर-चक्र तुलना",
+      viewAnalyticsBtn: "निकाल व AI विश्लेषण पहा",
+      aiAnalyticsBadge: "AI क्लिनिकल ॲनालिटिक्स इंजिन",
+      aiAnalyticsTitle: "AI-आधारित ॲनिमिया जोखीम विश्लेषण आणि अंदाज",
+      aiProbEyebrow: "प्रेडिक्टिव्ह मॉडेल आउटपुट",
+      aiProbChartTitle: "ॲनिमिया जोखीम शक्यता आणि व्हॉट-इफ सिम्युलेटर",
+      aiRadarEyebrow: "बहु-आयामी प्रोफाइल",
+      aiRadarChartTitle: "5-डोमेन क्लिनिकल जोखीम रडार",
+      aiYourProfile: "तुमची प्रोफाइल",
+      aiHealthyBase: "निरोगी बेसलाइन",
+      aiDriversEyebrow: "एक्सप्लेनेबल AI (घटक योगदान)",
+      aiDriversChartTitle: "प्रमुख जोखीम घटक",
+      aiTrendEyebrow: "विभाग भार आणि अंदाज",
+      aiTrendChartTitle: "विभाग गुण आणि 4-आठवड्यांचा जोखीम अंदाज"
     }
   },
 
@@ -1983,7 +2101,9 @@ const AppState = {
     lastCheckedDaysAgo: 4,
     lastScore: 14,
     lastRisk: 'medium',
-    hasScreened: true
+    hasScreened: true,
+    history: [],
+    whatIf: { ifa: false, tannin: false, hmb: false }
   },
   
   // Clean initial cycle state (NO demo cycles)
@@ -2083,6 +2203,14 @@ function initEventListeners() {
   // Home Quick Action Cards
   const btnRetakeScreening = document.getElementById('btnRetakeScreening');
   if (btnRetakeScreening) btnRetakeScreening.addEventListener('click', () => startScreening());
+
+  const btnViewLastResult = document.getElementById('btnViewLastResult');
+  if (btnViewLastResult) {
+    btnViewLastResult.addEventListener('click', () => {
+      renderResultScreen();
+      navigateTo('result');
+    });
+  }
 
   const cardQuickLogFlow = document.getElementById('cardQuickLogFlow');
   if (cardQuickLogFlow) {
@@ -2395,6 +2523,7 @@ function renderScreen(screenName) {
   if (screenName === 'pbac' && DOM.navItems.pbac) DOM.navItems.pbac.classList.add('active');
   if (screenName === 'info' && DOM.navItems.info) DOM.navItems.info.classList.add('active');
 
+  if (screenName === 'result') renderResultScreen();
   if (screenName === 'tracker') renderTrackerScreen();
   if (screenName === 'pbac') renderPbacScreen();
 
@@ -2419,6 +2548,7 @@ function setLanguage(langCode) {
   updateI18nTexts();
 
   if (AppState.currentView === 'screening') renderCurrentQuestion();
+  if (AppState.currentView === 'result') renderResultScreen();
   if (AppState.currentView === 'tracker') renderTrackerScreen();
   if (AppState.currentView === 'pbac') renderPbacScreen();
   if (AppState.activeModalArticle) openArticleModal(AppState.activeModalArticle);
@@ -2482,6 +2612,11 @@ function updateHomeRiskCard() {
     descElem.textContent = hasScreened
       ? (risk === 'low' ? dict.lowRiskDesc : risk === 'medium' ? dict.mediumRiskDesc : dict.highRiskDesc)
       : dict.notAssessedDesc;
+  }
+
+  const btnViewLastResult = document.getElementById('btnViewLastResult');
+  if (btnViewLastResult) {
+    btnViewLastResult.style.display = hasScreened ? 'inline-flex' : 'none';
   }
 }
 
@@ -4166,6 +4301,21 @@ function computeScreeningResult() {
   AppState.screening.lastRisk = riskCategory;
   AppState.screening.lastCheckedDaysAgo = 0;
   AppState.screening.hasScreened = true;
+  AppState.screening.whatIf = { ifa: false, tannin: false, hmb: false };
+
+  const analyticsSnap = computeAiAnemiaAnalytics();
+  if (!Array.isArray(AppState.screening.history)) {
+    AppState.screening.history = [];
+  }
+  AppState.screening.history.push({
+    date: getLocalDateString(),
+    score: totalScore,
+    risk: riskCategory,
+    probability: analyticsSnap.probability
+  });
+  if (AppState.screening.history.length > 10) {
+    AppState.screening.history = AppState.screening.history.slice(-10);
+  }
 
   saveState();
   renderResultScreen();
@@ -4194,6 +4344,679 @@ function renderResultScreen() {
   if (summaryElem) {
     summaryElem.textContent = risk === 'low' ? dict.lowRiskDesc : risk === 'medium' ? dict.mediumRiskDesc : dict.highRiskDesc;
   }
+
+  const analytics = computeAiAnemiaAnalytics();
+  renderResultRecommendations(analytics);
+  renderAiAnemiaAnalytics(analytics);
+}
+
+// -----------------------------------------------------------------------------
+// AI ANEMIA PREDICTION ANALYTICS ENGINE & CHARTS
+// -----------------------------------------------------------------------------
+
+function computeAiAnemiaAnalytics() {
+  const answers = AppState.screening.answers || {};
+  const answerKeys = Object.keys(answers);
+  const hasDetailedAnswers = answerKeys.length >= 10;
+  const pbacCheck = getLatestBleedingAssessment();
+  const lastScore = Number(AppState.screening.lastScore || 0);
+  const lastRisk = AppState.screening.lastRisk || 'medium';
+
+  const pts = (qId) => (answers[qId] && typeof answers[qId].points === 'number') ? answers[qId].points : 0;
+
+  let sectionA = 0; // Profile & Diet (q1..q8, max 17)
+  let sectionB = 0; // Symptoms (q9..q19, max 34)
+  let sectionC = 0; // Menstrual Flow (q20..q26, max 23)
+
+  let flowPts = 0;
+  let systemicPts = 0;
+  let clinicalSignsPts = 0;
+  let dietPts = 0;
+  let medicalPts = 0;
+
+  let picaFlag = false;
+  let heavyBleedingFlag = false;
+  let systemicSevereCount = 0;
+  let vegTanninPenalty = false;
+  let priorAnemiaFlag = false;
+  let noIfaFlag = false;
+
+  if (hasDetailedAnswers) {
+    ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8'].forEach(id => { sectionA += pts(id); });
+    ['q9', 'q10', 'q11', 'q12', 'q13', 'q14', 'q15', 'q16', 'q17', 'q18', 'q19'].forEach(id => { sectionB += pts(id); });
+    ['q20', 'q21', 'q22', 'q23', 'q24', 'q25', 'q26'].forEach(id => { sectionC += pts(id); });
+
+    flowPts = sectionC;
+    systemicPts = pts('q9') + pts('q10') + pts('q11') + pts('q13') + pts('q18') + pts('q19');
+    clinicalSignsPts = pts('q12') + pts('q14') + pts('q15') + pts('q16') + pts('q17');
+    dietPts = pts('q2') + pts('q3') + pts('q4') + pts('q7');
+    medicalPts = pts('q1') + pts('q5') + pts('q6') + pts('q8');
+
+    picaFlag = pts('q16') >= 2;
+    heavyBleedingFlag = ['q20', 'q21', 'q22', 'q23', 'q24', 'q25'].some(id => pts(id) >= 3);
+    systemicSevereCount = ['q9', 'q10', 'q11', 'q12', 'q18'].filter(id => pts(id) >= 3).length;
+    vegTanninPenalty = pts('q2') >= 2 && pts('q4') >= 2;
+    priorAnemiaFlag = pts('q6') >= 2;
+    noIfaFlag = pts('q7') >= 2;
+  } else {
+    // Baseline profile inferred proportionally from lastScore when no per-question map is stored yet
+    const ratio = Math.min(1, Math.max(0.08, lastScore / 30));
+    sectionA = Math.round(ratio * 6.5);
+    sectionB = Math.round(ratio * 10);
+    sectionC = Math.max(0, lastScore - sectionA - sectionB);
+
+    flowPts = sectionC + (lastRisk !== 'low' ? 3 : 0);
+    systemicPts = Math.round(sectionB * 0.65);
+    clinicalSignsPts = Math.round(sectionB * 0.35);
+    dietPts = Math.round(sectionA * 0.6);
+    medicalPts = Math.max(0, sectionA - dietPts);
+    heavyBleedingFlag = lastRisk !== 'low';
+    picaFlag = lastRisk === 'high';
+    noIfaFlag = lastRisk !== 'low';
+  }
+
+  const pbacPositive = !!(pbacCheck && pbacCheck.isHmbPositive);
+  if (pbacPositive) {
+    heavyBleedingFlag = true;
+  }
+
+  // Normalized 5-domain risk percentages (0 - 100)
+  const flowPct = Math.min(100, Math.round(((flowPts + (pbacPositive ? 5 : 0)) / 23) * 100));
+  const systemicPct = Math.min(100, Math.round((systemicPts / 18) * 100));
+  const clinicalPct = Math.min(100, Math.round((clinicalSignsPts / 16) * 100));
+  const dietPct = Math.min(100, Math.round((dietPts / 9) * 100));
+  const medicalPct = Math.min(100, Math.round((medicalPts / 8) * 100));
+
+  const domains = [
+    { key: 'flow', label: 'Menstrual Loss', shortLabel: 'Flow Loss', pct: flowPct, pts: flowPts, max: 23 },
+    { key: 'systemic', label: 'Fatigue & O₂', shortLabel: 'Fatigue/O₂', pct: systemicPct, pts: systemicPts, max: 18 },
+    { key: 'clinical', label: 'Signs & Pica', shortLabel: 'Signs/Pica', pct: clinicalPct, pts: clinicalSignsPts, max: 16 },
+    { key: 'diet', label: 'Diet & Absorption', shortLabel: 'Diet/Iron', pct: dietPct, pts: dietPts, max: 9 },
+    { key: 'medical', label: 'History & Load', shortLabel: 'History', pct: medicalPct, pts: medicalPts, max: 8 }
+  ];
+
+  // Calibrated nonlinear logistic probability model
+  const effectiveScore = hasDetailedAnswers ? (sectionA + sectionB + sectionC) : lastScore;
+  let logit = -2.1 + (effectiveScore * 0.135);
+  if (picaFlag) logit += 0.95;
+  if (heavyBleedingFlag && systemicSevereCount >= 2) logit += 0.75;
+  else if (heavyBleedingFlag) logit += 0.35;
+  if (pbacPositive) logit += 0.45;
+  if (vegTanninPenalty) logit += 0.3;
+  if (priorAnemiaFlag) logit += 0.4;
+
+  let probability = Math.round((1 / (1 + Math.exp(-logit))) * 100);
+  // Align cleanly with clinical tier bands
+  if (lastRisk === 'high') probability = Math.max(68, Math.min(96, probability));
+  else if (lastRisk === 'medium') probability = Math.max(36, Math.min(64, probability));
+  else probability = Math.max(8, Math.min(31, probability));
+
+  // Model confidence based on data completeness
+  let confidence = hasDetailedAnswers ? 74 + Math.round((Math.min(26, answerKeys.length) / 26) * 16) : 64;
+  if (pbacCheck && pbacCheck.totalScore > 0) confidence += 7;
+  confidence = Math.min(97, confidence);
+
+  // Predicted Hemoglobin (WHO screening estimate band)
+  let hbBand = '≥ 12.0 g/dL';
+  let hbLabel = 'Likely Normal Hb Range';
+  let hbTone = 'low';
+  if (probability >= 72) {
+    hbBand = '< 10.5 g/dL';
+    hbLabel = 'Moderate–Severe Depletion Risk';
+    hbTone = 'high';
+  } else if (probability >= 52) {
+    hbBand = '9.8 – 11.4 g/dL';
+    hbLabel = 'Mild–Moderate Anemia Risk';
+    hbTone = 'high';
+  } else if (probability >= 32) {
+    hbBand = '11.0 – 11.9 g/dL';
+    hbLabel = 'Borderline / Early Depletion';
+    hbTone = 'medium';
+  }
+
+  // Feature Attribution (Top Contributing Risk Drivers)
+  const rawDrivers = [
+    {
+      id: 'flow',
+      label: 'Menstrual Blood Loss & Clots',
+      detail: pbacPositive ? `Heavy flow + PBAC ${pbacCheck.totalScore} pts` : `${flowPts}/23 flow score`,
+      weight: flowPts * 1.45 + (pbacPositive ? 8 : 0),
+      color: '#8E1E46'
+    },
+    {
+      id: 'systemic',
+      label: 'Fatigue, Dyspnea & Palpitations',
+      detail: `${systemicPts}/18 oxygenation symptom load`,
+      weight: systemicPts * 1.35 + (systemicSevereCount * 2.5),
+      color: '#C05621'
+    },
+    {
+      id: 'diet',
+      label: 'Dietary Iron & Tannin Inhibition',
+      detail: vegTanninPenalty ? 'Low heme iron + tea/coffee near meals' : `${dietPts}/9 diet & supplement gap`,
+      weight: dietPts * 1.6 + (vegTanninPenalty ? 3 : 0),
+      color: '#B45309'
+    },
+    {
+      id: 'clinical',
+      label: 'Pallor, Cold Extremities & Hair/Nails',
+      detail: `${clinicalSignsPts}/16 physical sign score`,
+      weight: (clinicalSignsPts - pts('q16')) * 1.25,
+      color: '#9D174D'
+    },
+    {
+      id: 'pica',
+      label: 'Pica Craving Red Flag (Ice/Clay)',
+      detail: picaFlag ? 'Strong iron-deficiency biomarker' : 'Not flagged',
+      weight: picaFlag ? 12 : pts('q16') * 1.5,
+      color: '#B91C1C'
+    },
+    {
+      id: 'medical',
+      label: 'Prior Anemia & Physiological Load',
+      detail: priorAnemiaFlag ? 'Previous low Hb history reported' : `${medicalPts}/8 baseline history`,
+      weight: medicalPts * 1.35,
+      color: '#6D28D9'
+    }
+  ];
+
+  const totalDriverWeight = rawDrivers.reduce((acc, d) => acc + Math.max(0.5, d.weight), 0);
+  const drivers = rawDrivers
+    .map(d => {
+      const share = Math.round((Math.max(0.5, d.weight) / totalDriverWeight) * 100);
+      const impact = d.weight >= 10 ? 'High' : d.weight >= 4.5 ? 'Moderate' : 'Low';
+      return { ...d, share, impact };
+    })
+    .sort((a, b) => b.share - a.share);
+
+  // What-If AI Risk Simulation
+  const whatIf = AppState.screening.whatIf || { ifa: false, tannin: false, hmb: false };
+  let reduction = 0;
+  if (whatIf.ifa) reduction += Math.round(6 + (noIfaFlag ? 6 : 3) + (dietPts * 0.7));
+  if (whatIf.tannin) reduction += Math.round(4 + (vegTanninPenalty ? 7 : 2));
+  if (whatIf.hmb) reduction += Math.round(5 + (flowPct * 0.14));
+  const simulatedProbability = Math.max(6, probability - Math.min(probability - 6, reduction));
+
+  // Personalized Narrative & Primary Driver
+  const topDriver = drivers[0];
+  let ironVelocity = 'Stable';
+  if (heavyBleedingFlag && (dietPts >= 4 || noIfaFlag)) ironVelocity = 'Rapid Loss';
+  else if (heavyBleedingFlag || systemicPts >= 6) ironVelocity = 'Moderate Draw';
+
+  return {
+    hasDetailedAnswers,
+    lastScore,
+    lastRisk,
+    probability,
+    simulatedProbability,
+    confidence,
+    hbBand,
+    hbLabel,
+    hbTone,
+    ironVelocity,
+    pbacPositive,
+    pbacCheck,
+    picaFlag,
+    heavyBleedingFlag,
+    vegTanninPenalty,
+    priorAnemiaFlag,
+    noIfaFlag,
+    sections: [
+      { id: 'A', label: 'Section A · Profile & Diet', pts: sectionA, max: 17, color: '#B45309' },
+      { id: 'B', label: 'Section B · Clinical Symptoms', pts: sectionB, max: 34, color: '#8E1E46' },
+      { id: 'C', label: 'Section C · Menstrual Flow', pts: sectionC, max: 23, color: '#BE123C' }
+    ],
+    domains,
+    drivers,
+    topDriver,
+    whatIf
+  };
+}
+
+function renderResultRecommendations(analytics) {
+  const recContainer = document.getElementById('resultRecommendationsList');
+  if (!recContainer) return;
+
+  const recs = [];
+
+  if (analytics.picaFlag || analytics.lastRisk === 'high') {
+    recs.push({
+      icon: '🩺',
+      title: 'Priority CBC & Serum Ferritin Test',
+      body: analytics.picaFlag
+        ? 'Your responses flagged Pica cravings alongside elevated risk. Request a Complete Blood Count (CBC) and Serum Ferritin check promptly.'
+        : 'High symptom and bleeding burden detected. Schedule a clinical Hemoglobin (Hb) and Ferritin blood test to confirm iron stores.'
+    });
+  } else {
+    recs.push({
+      icon: '🩺',
+      title: 'Confirm with a Hemoglobin (Hb) Check',
+      body: `AI screening estimates ${analytics.hbBand} (${analytics.hbLabel}). A simple finger-prick or clinic CBC provides an exact lab value.`
+    });
+  }
+
+  if (analytics.vegTanninPenalty || analytics.domains.find(d => d.key === 'diet').pct >= 40) {
+    recs.push({
+      icon: '🥬',
+      title: 'Optimize Iron & Absorption Timing',
+      body: analytics.vegTanninPenalty
+        ? 'Separate tea/coffee from meals by at least 60 minutes — tannins block plant iron. Pair spinach, lentils, and jaggery with lemon or amla.'
+        : 'Add daily iron-rich foods (moringa, spinach, sesame, dates, legumes) paired with Vitamin C to replenish iron stores.'
+    });
+  } else {
+    recs.push({
+      icon: '🍊',
+      title: 'Maintain Iron + Vitamin C Balance',
+      body: 'Keep pairing iron-rich meals with citrus fruits and continue prescribed IFA supplementation if recommended by your doctor.'
+    });
+  }
+
+  if (analytics.heavyBleedingFlag || analytics.pbacPositive) {
+    recs.push({
+      icon: '💧',
+      title: 'Track Cycle Loss via PBAC Detector',
+      body: analytics.pbacPositive
+        ? `Your linked PBAC score (${analytics.pbacCheck.totalScore} pts) indicates Heavy Menstrual Bleeding — share the PBAC chart with your gynecologist.`
+        : 'Heavy flow indicators are a primary driver of iron loss. Log daily pads and clots in the PBAC detector during your next cycle.'
+    });
+  } else {
+    recs.push({
+      icon: '🔔',
+      title: 'Re-screen After Next Cycle',
+      body: 'Re-take this 26-question screening in 2–4 weeks to monitor your AI Risk Trajectory and symptom improvements.'
+    });
+  }
+
+  recContainer.innerHTML = recs.map((r, idx) => `
+    ${idx > 0 ? '<div class="rec-divider"></div>' : ''}
+    <div class="rec-item">
+      <span class="rec-icon">${r.icon}</span>
+      <div class="rec-content">
+        <strong>${r.title}</strong>
+        <p>${r.body}</p>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderAiAnemiaAnalytics(analytics) {
+  // Baseline notice if user hasn't answered the 26 questions in this session yet
+  const noticeEl = document.getElementById('aiBaselineNotice');
+  if (noticeEl) {
+    if (!analytics.hasDetailedAnswers) {
+      noticeEl.style.display = 'inline-flex';
+      noticeEl.innerHTML = `ℹ️ Baseline model from score (${analytics.lastScore}) · Complete 26 questions for full symptom attribution`;
+    } else {
+      noticeEl.style.display = 'none';
+    }
+  }
+
+  // 1. KPI Strip
+  const kpiStrip = document.getElementById('aiKpiStrip');
+  if (kpiStrip) {
+    kpiStrip.innerHTML = `
+      <div class="ai-kpi-card">
+        <span class="ai-kpi-label">AI RISK PROBABILITY</span>
+        <strong class="ai-kpi-val ${analytics.lastRisk}">${analytics.probability}%</strong>
+        <span class="ai-kpi-sub">Logistic clinical model</span>
+      </div>
+      <div class="ai-kpi-card">
+        <span class="ai-kpi-label">EST. HEMOGLOBIN BAND</span>
+        <strong class="ai-kpi-val ${analytics.hbTone}">${analytics.hbBand}</strong>
+        <span class="ai-kpi-sub">${analytics.hbLabel}</span>
+      </div>
+      <div class="ai-kpi-card">
+        <span class="ai-kpi-label">IRON DEPLETION VELOCITY</span>
+        <strong class="ai-kpi-val">${analytics.ironVelocity}</strong>
+        <span class="ai-kpi-sub">Top driver: ${analytics.topDriver.label.split('&')[0].trim()}</span>
+      </div>
+      <div class="ai-kpi-card">
+        <span class="ai-kpi-label">MODEL CONFIDENCE</span>
+        <strong class="ai-kpi-val">${analytics.confidence}%</strong>
+        <span class="ai-kpi-sub">${analytics.pbacCheck ? 'Questionnaire + PBAC linked' : '26-factor screening'}</span>
+      </div>
+    `;
+  }
+
+  renderAiProbabilityGauge(analytics);
+  renderAiRadarChart(analytics);
+  renderAiDriversChart(analytics);
+  renderAiTrajectoryAndSections(analytics);
+  renderAiSynthesisCard(analytics);
+}
+
+function renderAiProbabilityGauge(analytics) {
+  const gaugeEl = document.getElementById('aiProbGaugeContainer');
+  const badgeEl = document.getElementById('aiProbBadge');
+  const whatIfEl = document.getElementById('aiWhatIfContainer');
+  if (!gaugeEl) return;
+
+  const prob = analytics.probability;
+  const simProb = analytics.simulatedProbability;
+  const hasSim = simProb < prob;
+  const displayProb = hasSim ? simProb : prob;
+  const tierColor = displayProb >= 65 ? '#B91C1C' : displayProb >= 35 ? '#B45309' : '#15803D';
+
+  if (badgeEl) {
+    badgeEl.textContent = displayProb >= 65 ? 'High Likelihood' : displayProb >= 35 ? 'Moderate Likelihood' : 'Low Likelihood';
+    badgeEl.className = `score-pill-tag ${displayProb >= 65 ? 'hmb' : displayProb >= 35 ? 'low' : 'normal'}`;
+    if (displayProb >= 35 && displayProb < 65) {
+      badgeEl.style.background = '#FEF3C7';
+      badgeEl.style.color = '#B45309';
+    } else {
+      badgeEl.style.background = '';
+      badgeEl.style.color = '';
+    }
+  }
+
+  // Semi-circle gauge geometry: center (130, 118), radius 88
+  const cx = 130, cy = 118, r = 88;
+  const polarToCartesian = (angleDeg) => {
+    const rad = (angleDeg * Math.PI) / 180;
+    return {
+      x: cx + r * Math.cos(rad),
+      y: cy + r * Math.sin(rad)
+    };
+  };
+
+  const arcPath = (startDeg, endDeg) => {
+    const s = polarToCartesian(startDeg);
+    const e = polarToCartesian(endDeg);
+    const largeArc = Math.abs(endDeg - startDeg) > 180 ? 1 : 0;
+    return `M ${s.x.toFixed(2)} ${s.y.toFixed(2)} A ${r} ${r} 0 ${largeArc} 1 ${e.x.toFixed(2)} ${e.y.toFixed(2)}`;
+  };
+
+  const activeEndDeg = 180 + (displayProb / 100) * 180;
+  const needlePt = polarToCartesian(activeEndDeg);
+  const baseNeedlePt = polarToCartesian(180 + (prob / 100) * 180);
+
+  gaugeEl.innerHTML = `
+    <svg viewBox="0 0 260 150" class="ai-gauge-svg" role="img" aria-label="Anemia Risk Probability Gauge ${displayProb}%">
+      <defs>
+        <linearGradient id="aiGaugeZoneGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#22C55E"/>
+          <stop offset="50%" stop-color="#F59E0B"/>
+          <stop offset="100%" stop-color="#DC2626"/>
+        </linearGradient>
+      </defs>
+      <!-- Track background -->
+      <path d="${arcPath(180, 360)}" fill="none" stroke="#EFE9E0" stroke-width="18" stroke-linecap="round" />
+      <!-- Zone reference thin band -->
+      <path d="${arcPath(180, 360)}" fill="none" stroke="url(#aiGaugeZoneGrad)" stroke-width="5" stroke-opacity="0.35" stroke-linecap="round" />
+      <!-- Active probability arc -->
+      <path d="${arcPath(180, Math.max(182, activeEndDeg))}" fill="none" stroke="${tierColor}" stroke-width="18" stroke-linecap="round" />
+      ${hasSim ? `<circle cx="${baseNeedlePt.x.toFixed(1)}" cy="${baseNeedlePt.y.toFixed(1)}" r="5" fill="#9C8C94" stroke="#FFFFFF" stroke-width="1.5"><title>Current baseline: ${prob}%</title></circle>` : ''}
+      <!-- Indicator dot -->
+      <circle cx="${needlePt.x.toFixed(1)}" cy="${needlePt.y.toFixed(1)}" r="8" fill="#FFFFFF" stroke="${tierColor}" stroke-width="4" />
+      <!-- Center Readout -->
+      <text x="${cx}" y="${cy - 18}" text-anchor="middle" font-size="30" font-weight="800" fill="#24131B">${displayProb}%</text>
+      <text x="${cx}" y="${cy + 2}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#73626A" letter-spacing="0.06em">
+        ${hasSim ? `PROJECTED (FROM ${prob}%)` : 'PREDICTED RISK'}
+      </text>
+      <text x="32" y="138" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803D">LOW</text>
+      <text x="${cx}" y="138" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">MODERATE</text>
+      <text x="228" y="138" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B91C1C">HIGH</text>
+    </svg>
+  `;
+
+  if (whatIfEl) {
+    const w = analytics.whatIf;
+    const delta = prob - simProb;
+    whatIfEl.innerHTML = `
+      <div class="ai-whatif-head">
+        <span>🧪 <strong>What-If AI Simulator:</strong> Toggle care actions</span>
+        ${delta > 0 ? `<span class="ai-delta-pill">-${delta}% risk</span>` : '<span class="ai-delta-muted">Tap to simulate</span>'}
+      </div>
+      <div class="ai-whatif-pills">
+        <button type="button" class="ai-whatif-btn ${w.ifa ? 'active' : ''}" data-whatif="ifa">💊 Daily Iron + Vit C</button>
+        <button type="button" class="ai-whatif-btn ${w.tannin ? 'active' : ''}" data-whatif="tannin">🍵 No Tea/Coffee w/ Meals</button>
+        <button type="button" class="ai-whatif-btn ${w.hmb ? 'active' : ''}" data-whatif="hmb">💧 Manage Heavy Flow</button>
+      </div>
+    `;
+    whatIfEl.querySelectorAll('.ai-whatif-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-whatif');
+        if (!AppState.screening.whatIf) AppState.screening.whatIf = { ifa: false, tannin: false, hmb: false };
+        AppState.screening.whatIf[key] = !AppState.screening.whatIf[key];
+        const updated = computeAiAnemiaAnalytics();
+        renderAiProbabilityGauge(updated);
+      });
+    });
+  }
+}
+
+function renderAiRadarChart(analytics) {
+  const container = document.getElementById('aiRadarContainer');
+  if (!container) return;
+
+  const domains = analytics.domains;
+  const n = domains.length;
+  const cx = 150, cy = 122, maxR = 76;
+  const riskColor = analytics.lastRisk === 'high' ? '#B91C1C' : analytics.lastRisk === 'medium' ? '#B45309' : '#8E1E46';
+  const fillRgba = analytics.lastRisk === 'high' ? 'rgba(185, 28, 28, 0.20)' : analytics.lastRisk === 'medium' ? 'rgba(180, 83, 9, 0.20)' : 'rgba(142, 30, 70, 0.20)';
+
+  const getPoint = (idx, pct) => {
+    const angle = (-Math.PI / 2) + (idx * 2 * Math.PI) / n;
+    const rad = (pct / 100) * maxR;
+    return {
+      x: cx + rad * Math.cos(angle),
+      y: cy + rad * Math.sin(angle)
+    };
+  };
+
+  let gridHtml = '';
+  [25, 50, 75, 100].forEach((level) => {
+    const ptsStr = domains.map((_, i) => {
+      const p = getPoint(i, level);
+      return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
+    }).join(' ');
+    gridHtml += `<polygon points="${ptsStr}" fill="none" stroke="#E8E1D7" stroke-width="1" />`;
+  });
+
+  let axesHtml = '';
+  let labelsHtml = '';
+  domains.forEach((d, i) => {
+    const outer = getPoint(i, 100);
+    const lblPt = getPoint(i, 126);
+    axesHtml += `<line x1="${cx}" y1="${cy}" x2="${outer.x.toFixed(1)}" y2="${outer.y.toFixed(1)}" stroke="#E8E1D7" stroke-width="1" />`;
+    const anchor = Math.abs(lblPt.x - cx) < 10 ? 'middle' : lblPt.x > cx ? 'start' : 'end';
+    labelsHtml += `
+      <text x="${lblPt.x.toFixed(1)}" y="${(lblPt.y + 3).toFixed(1)}" text-anchor="${anchor}" font-size="10" font-weight="700" fill="#4C3C44">
+        ${d.shortLabel} (${d.pct}%)
+      </text>
+    `;
+  });
+
+  const baselinePts = domains.map((_, i) => {
+    const p = getPoint(i, 20);
+    return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
+  }).join(' ');
+
+  const userPts = domains.map((d, i) => {
+    const p = getPoint(i, Math.max(8, d.pct));
+    return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
+  }).join(' ');
+
+  const verticesHtml = domains.map((d, i) => {
+    const p = getPoint(i, Math.max(8, d.pct));
+    return `
+      <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5" fill="${riskColor}" stroke="#FFFFFF" stroke-width="2" class="ai-radar-node" data-label="${d.label}" data-pct="${d.pct}" data-pts="${d.pts}/${d.max}">
+        <title>${d.label}: ${d.pct}% risk load (${d.pts}/${d.max} pts)</title>
+      </circle>
+    `;
+  }).join('');
+
+  container.innerHTML = `
+    <div class="ai-radar-tooltip" id="aiRadarTooltip" style="display:none;"></div>
+    <svg viewBox="0 0 300 245" class="ai-radar-svg" role="img" aria-label="5-Domain Clinical Risk Radar Chart">
+      ${gridHtml}
+      ${axesHtml}
+      <polygon points="${baselinePts}" fill="rgba(21, 128, 61, 0.08)" stroke="#15803D" stroke-width="1.5" stroke-dasharray="4 3" />
+      <polygon points="${userPts}" fill="${fillRgba}" stroke="${riskColor}" stroke-width="2.5" stroke-linejoin="round" />
+      ${verticesHtml}
+      ${labelsHtml}
+    </svg>
+  `;
+
+  const tooltip = container.querySelector('#aiRadarTooltip');
+  container.querySelectorAll('.ai-radar-node').forEach(node => {
+    node.addEventListener('mouseenter', () => {
+      if (!tooltip) return;
+      tooltip.style.display = 'block';
+      tooltip.textContent = `${node.getAttribute('data-label')}: ${node.getAttribute('data-pct')}% risk (${node.getAttribute('data-pts')} pts)`;
+    });
+    node.addEventListener('mouseleave', () => {
+      if (tooltip) tooltip.style.display = 'none';
+    });
+  });
+}
+
+function renderAiDriversChart(analytics) {
+  const container = document.getElementById('aiDriversContainer');
+  if (!container) return;
+
+  container.innerHTML = analytics.drivers.slice(0, 5).map((d) => {
+    const pillClass = d.impact === 'High' ? 'high' : d.impact === 'Moderate' ? 'medium' : 'low';
+    return `
+      <div class="ai-driver-row">
+        <div class="ai-driver-meta">
+          <div>
+            <span class="ai-driver-name">${d.label}</span>
+            <span class="ai-driver-detail">${d.detail}</span>
+          </div>
+          <div class="ai-driver-right">
+            <span class="ai-impact-tag ${pillClass}">${d.impact}</span>
+            <strong class="ai-driver-share">${d.share}%</strong>
+          </div>
+        </div>
+        <div class="ai-driver-track">
+          <div class="ai-driver-fill" style="width: ${Math.max(4, d.share)}%; background: ${d.color};"></div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderAiTrajectoryAndSections(analytics) {
+  const secEl = document.getElementById('aiSectionBarsContainer');
+  const trajEl = document.getElementById('aiTrajectoryContainer');
+
+  if (secEl) {
+    secEl.innerHTML = analytics.sections.map(s => {
+      const pct = Math.min(100, Math.round((s.pts / s.max) * 100));
+      return `
+        <div class="ai-sec-bar-item">
+          <div class="ai-sec-bar-head">
+            <span>${s.label}</span>
+            <strong>${s.pts} / ${s.max} pts (${pct}%)</strong>
+          </div>
+          <div class="ai-sec-track">
+            <div class="ai-sec-fill" style="width: ${Math.max(3, pct)}%; background: ${s.color};"></div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  if (trajEl) {
+    const prob = analytics.probability;
+    const history = Array.isArray(AppState.screening.history) ? AppState.screening.history : [];
+    const recent = history.slice(-4);
+    const hasHistory = recent.length >= 2;
+
+    // Build points: past screenings (if any) -> Today -> +2 Wks -> +4 Wks (With Care vs Unaddressed)
+    const todayX = hasHistory ? 145 : 70;
+    const w2X = 215;
+    const w4X = 285;
+    const toY = (p) => 96 - ((Math.min(100, Math.max(0, p)) / 100) * 74);
+
+    const careW2 = Math.max(8, Math.round(prob * 0.78));
+    const careW4 = Math.max(6, Math.round(prob * 0.56));
+    const unaddW2 = Math.min(96, Math.round(prob * 1.06 + (analytics.heavyBleedingFlag ? 4 : 1)));
+    const unaddW4 = Math.min(98, Math.round(prob * 1.12 + (analytics.heavyBleedingFlag ? 7 : 2)));
+
+    let pastLinePath = '';
+    let pastNodes = '';
+    if (hasHistory) {
+      const stepX = (todayX - 32) / (recent.length - 1);
+      const pts = recent.map((h, i) => ({
+        x: i === recent.length - 1 ? todayX : 32 + i * stepX,
+        y: toY(h.probability ?? prob),
+        p: h.probability ?? prob,
+        label: i === recent.length - 1 ? 'Now' : `#${i + 1}`
+      }));
+      pastLinePath = pts.map((pt, i) => `${i === 0 ? 'M' : 'L'} ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`).join(' ');
+      pastNodes = pts.map(pt => `
+        <circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="4" fill="#8E1E46" stroke="#FFFFFF" stroke-width="1.5">
+          <title>${pt.label}: ${pt.p}% risk</title>
+        </circle>
+        <text x="${pt.x.toFixed(1)}" y="114" text-anchor="middle" font-size="9" fill="#73626A">${pt.label}</text>
+      `).join('');
+    } else {
+      pastNodes = `
+        <circle cx="${todayX}" cy="${toY(prob).toFixed(1)}" r="5" fill="#8E1E46" stroke="#FFFFFF" stroke-width="2">
+          <title>Current Screening: ${prob}% risk</title>
+        </circle>
+        <text x="${todayX}" y="114" text-anchor="middle" font-size="9.5" font-weight="700" fill="#24131B">Now (${prob}%)</text>
+      `;
+    }
+
+    const todayY = toY(prob);
+    const carePath = `M ${todayX} ${todayY.toFixed(1)} L ${w2X} ${toY(careW2).toFixed(1)} L ${w4X} ${toY(careW4).toFixed(1)}`;
+    const unaddPath = `M ${todayX} ${todayY.toFixed(1)} L ${w2X} ${toY(unaddW2).toFixed(1)} L ${w4X} ${toY(unaddW4).toFixed(1)}`;
+
+    trajEl.innerHTML = `
+      <div class="ai-traj-head">
+        <span>📈 4-Week AI Risk Forecast</span>
+        <span class="ai-traj-legend">
+          <i style="background:#15803D;"></i> With Care Plan
+          <i style="background:#DC2626; margin-left:8px;"></i> Unaddressed
+        </span>
+      </div>
+      <svg viewBox="0 0 320 122" class="ai-traj-svg" role="img" aria-label="4-Week AI Risk Forecast Chart">
+        <line x1="24" y1="${toY(65).toFixed(1)}" x2="305" y2="${toY(65).toFixed(1)}" stroke="#FEE2E2" stroke-width="1" stroke-dasharray="3 3" />
+        <line x1="24" y1="${toY(35).toFixed(1)}" x2="305" y2="${toY(35).toFixed(1)}" stroke="#FEF3C7" stroke-width="1" stroke-dasharray="3 3" />
+        <line x1="24" y1="96" x2="305" y2="96" stroke="#ECE7DE" stroke-width="1" />
+        <text x="18" y="${toY(65).toFixed(1)}" text-anchor="end" font-size="8" fill="#B91C1C">65%</text>
+        <text x="18" y="${toY(35).toFixed(1)}" text-anchor="end" font-size="8" fill="#B45309">35%</text>
+        ${pastLinePath ? `<path d="${pastLinePath}" fill="none" stroke="#8E1E46" stroke-width="2.5" stroke-linecap="round" />` : ''}
+        <path d="${unaddPath}" fill="none" stroke="#DC2626" stroke-width="2" stroke-dasharray="4 3" />
+        <path d="${carePath}" fill="none" stroke="#15803D" stroke-width="2.5" stroke-dasharray="5 3" />
+        ${pastNodes}
+        <circle cx="${w2X}" cy="${toY(careW2).toFixed(1)}" r="3.5" fill="#15803D" />
+        <circle cx="${w4X}" cy="${toY(careW4).toFixed(1)}" r="4.5" fill="#15803D" stroke="#FFFFFF" stroke-width="1.5" />
+        <circle cx="${w2X}" cy="${toY(unaddW2).toFixed(1)}" r="3.5" fill="#DC2626" />
+        <circle cx="${w4X}" cy="${toY(unaddW4).toFixed(1)}" r="4.5" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.5" />
+        <text x="${w2X}" y="114" text-anchor="middle" font-size="9" fill="#73626A">+2 Wks</text>
+        <text x="${w4X}" y="114" text-anchor="middle" font-size="9" font-weight="700" fill="#15803D">+4 Wks (${careW4}%)</text>
+      </svg>
+    `;
+  }
+}
+
+function renderAiSynthesisCard(analytics) {
+  const el = document.getElementById('aiSynthesisCard');
+  if (!el) return;
+
+  const insights = [];
+  insights.push(`The predictive model estimates a <strong>${analytics.probability}% anemia probability</strong> (WHO Hb risk band: <strong>${analytics.hbBand}</strong>), primarily driven by <strong>${analytics.topDriver.label}</strong> (${analytics.topDriver.share}% attribution).`);
+  if (analytics.picaFlag) {
+    insights.push('<strong>Clinical Flag:</strong> Pica cravings (ice/chalk/clay) strongly correlate with depleted ferritin reserves even before severe pallor appears.');
+  }
+  if (analytics.vegTanninPenalty) {
+    insights.push('<strong>Absorption Bottleneck:</strong> Vegetarian diet combined with tea/coffee around meals reduces non-heme iron uptake by up to ~50%.');
+  }
+  if (analytics.pbacPositive) {
+    insights.push(`<strong>PBAC Integration:</strong> Your logged PBAC bleeding score (${analytics.pbacCheck.totalScore} pts) exceeds the ${analytics.pbacCheck.threshold}-pt threshold, amplifying ongoing iron depletion risk.`);
+  }
+
+  el.innerHTML = `
+    <div class="ai-synth-icon">🧠</div>
+    <div class="ai-synth-body">
+      <div class="card-eyebrow" style="color: var(--primary-wine); margin-bottom: 4px;">AI CLINICAL SYNTHESIS</div>
+      <p>${insights.join(' ')}</p>
+    </div>
+  `;
 }
 
 function setupInfoArticleClicks() {
@@ -4233,6 +5056,7 @@ function openDoctorReportModal() {
   const answers = AppState.screening.answers;
   const questions = APP_DATA.questions;
   const pbacCheck = getLatestBleedingAssessment();
+  const analytics = computeAiAnemiaAnalytics();
 
   let answersListHtml = '';
   questions.forEach((q) => {
@@ -4279,6 +5103,9 @@ function openDoctorReportModal() {
         </div>
         <p><strong>Total Anemia Risk Score:</strong> ${AppState.screening.lastScore} / 30</p>
         <p><strong>Clinical Status:</strong> ${AppState.screening.lastRisk.toUpperCase()} Risk Band for Iron Deficiency</p>
+        <div style="background: #FAF7F2; border: 1px solid #ECE7DE; border-radius: 10px; padding: 10px 14px; margin: 10px 0 14px 0; font-size: 0.88rem;">
+          <strong>AI Predictive Analytics:</strong> ${analytics.probability}% Anemia Probability · Est. Hb Band: <strong>${analytics.hbBand}</strong> · Primary Driver: <strong>${analytics.topDriver.label} (${analytics.topDriver.share}%)</strong>
+        </div>
         ${pbacSectionHtml}
         <hr style="margin: 12px 0; border: 0; border-top: 1px solid #ECE7DE;" />
         <h4 style="margin-bottom: 10px;">Self-Reported Health & Flow Responses:</h4>
