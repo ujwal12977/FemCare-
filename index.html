@@ -169,21 +169,21 @@
 
               <article id="homeAiCopilotCard" class="app-card ai-copilot-card">
                 <div class="ai-copilot-head">
-                  <div class="card-eyebrow" style="color: var(--primary-wine); margin: 0;">✨ AI IRON &amp; CYCLE COPILOT</div>
+                  <div class="card-eyebrow" style="color: var(--primary-wine); margin: 0;" data-i18n="aiCopilotEyebrow">✨ AI IRON &amp; CYCLE COPILOT</div>
                   <span id="homeAiProbPill" class="score-pill-tag low">--</span>
                 </div>
                 <p id="homeAiBriefingText" style="font-size: 0.88rem; color: #3D2B33; line-height: 1.48; margin: 10px 0 12px 0;">
                   Analyzing your cycle phase, bleeding logs, and screening risk profile...
                 </p>
                 <div class="ai-prompt-chips" id="homeAiPromptChips">
-                  <button type="button" class="ai-prompt-chip" data-q="fatigue">Why fatigue?</button>
-                  <button type="button" class="ai-prompt-chip" data-q="foods">Iron diet plan</button>
-                  <button type="button" class="ai-prompt-chip" data-q="hb">Do I need an Hb test?</button>
-                  <button type="button" class="ai-prompt-chip" data-q="cycle">Cycle &amp; iron link</button>
+                  <button type="button" class="ai-prompt-chip" data-q="fatigue" data-i18n="aiChipFatigue">Why fatigue?</button>
+                  <button type="button" class="ai-prompt-chip" data-q="foods" data-i18n="aiChipFoods">Iron diet plan</button>
+                  <button type="button" class="ai-prompt-chip" data-q="hb" data-i18n="aiChipHb">Do I need an Hb test?</button>
+                  <button type="button" class="ai-prompt-chip" data-q="cycle" data-i18n="aiChipCycle">Cycle &amp; iron link</button>
                 </div>
                 <div class="ai-chat-input-row">
-                  <input type="text" id="homeAiQuestionInput" class="ai-chat-input" placeholder="Ask FemCare+ AI about your symptoms, diet, or cycle..." />
-                  <button type="button" id="btnHomeAiAsk" class="ai-chat-send-btn">Ask AI</button>
+                  <input type="text" id="homeAiQuestionInput" class="ai-chat-input" data-i18n-placeholder="aiAskPlaceholder" placeholder="Ask FemCare+ AI about your symptoms, diet, or cycle..." />
+                  <button type="button" id="btnHomeAiAsk" class="ai-chat-send-btn" data-i18n="aiAskBtn">Ask AI</button>
                 </div>
                 <div id="homeAiAnswerBox" class="ai-answer-box" style="display: none;"></div>
               </article>
@@ -1344,7 +1344,14 @@ const APP_DATA = {
       aiDriversEyebrow: "EXPLAINABLE AI (FEATURE ATTRIBUTION)",
       aiDriversChartTitle: "Top Contributing Risk Drivers",
       aiTrendEyebrow: "SECTION LOAD & TRAJECTORY",
-      aiTrendChartTitle: "Category Load & 4-Week Risk Forecast"
+      aiTrendChartTitle: "Category Load & 4-Week Risk Forecast",
+      aiCopilotEyebrow: "✨ AI IRON & CYCLE COPILOT",
+      aiChipFatigue: "Why fatigue?",
+      aiChipFoods: "Iron diet plan",
+      aiChipHb: "Do I need an Hb test?",
+      aiChipCycle: "Cycle & iron link",
+      aiAskPlaceholder: "Ask FemCare+ AI about your symptoms, diet, or cycle...",
+      aiAskBtn: "Ask AI"
     },
     hi: {
       appName: "फेमकेयर+",
@@ -1464,7 +1471,14 @@ const APP_DATA = {
       aiDriversEyebrow: "एक्सप्लेनेबल AI (कारक योगदान)",
       aiDriversChartTitle: "प्रमुख जोखिम कारक",
       aiTrendEyebrow: "श्रेणी भार और पूर्वानुमान",
-      aiTrendChartTitle: "श्रेणी स्कोर और 4-सप्ताह जोखिम पूर्वानुमान"
+      aiTrendChartTitle: "श्रेणी स्कोर और 4-सप्ताह जोखिम पूर्वानुमान",
+      aiCopilotEyebrow: "✨ AI आयरन और चक्र कोपायलट",
+      aiChipFatigue: "थकान क्यों होती है?",
+      aiChipFoods: "आयरन डाइट प्लान",
+      aiChipHb: "क्या Hb जांच ज़रूरी है?",
+      aiChipCycle: "पीरियड्स और आयरन संबंध",
+      aiAskPlaceholder: "लक्षण, आहार या मासिक चक्र के बारे में AI से पूछें...",
+      aiAskBtn: "AI से पूछें"
     },
     mr: {
       appName: "फेमकेयर+",
@@ -1584,7 +1598,14 @@ const APP_DATA = {
       aiDriversEyebrow: "एक्सप्लेनेबल AI (घटक योगदान)",
       aiDriversChartTitle: "प्रमुख जोखीम घटक",
       aiTrendEyebrow: "विभाग भार आणि अंदाज",
-      aiTrendChartTitle: "विभाग गुण आणि 4-आठवड्यांचा जोखीम अंदाज"
+      aiTrendChartTitle: "विभाग गुण आणि 4-आठवड्यांचा जोखीम अंदाज",
+      aiCopilotEyebrow: "✨ AI आयर्न आणि चक्र कोपायलट",
+      aiChipFatigue: "थकवा का जाणवतो?",
+      aiChipFoods: "आयर्न आहार योजना",
+      aiChipHb: "Hb चाचणी आवश्यक आहे का?",
+      aiChipCycle: "पाळी आणि आयर्न संबंध",
+      aiAskPlaceholder: "लक्षणे, आहार किंवा मासिक चक्राबद्दल AI ला विचारा...",
+      aiAskBtn: "AI ला विचारा"
     }
   },
 
@@ -2652,6 +2673,13 @@ function updateI18nTexts() {
     }
   });
 
+  document.querySelectorAll('[data-i18n-placeholder]').forEach((elem) => {
+    const key = elem.getAttribute('data-i18n-placeholder');
+    if (dict[key]) {
+      elem.setAttribute('placeholder', dict[key]);
+    }
+  });
+
   document.querySelectorAll('.current-lang-code').forEach((badge) => {
     badge.textContent = lang.toUpperCase();
   });
@@ -2662,6 +2690,11 @@ function updateI18nTexts() {
   });
 
   updateHomeRiskCard();
+
+  const ansBox = document.getElementById('homeAiAnswerBox');
+  if (ansBox && ansBox.style.display !== 'none' && AppState.lastAiQuery) {
+    answerHomeAiQuestion(AppState.lastAiQuery);
+  }
 }
 
 function updateHomeRiskCard() {
@@ -5159,12 +5192,70 @@ function updateHomeAiCopilot() {
   const briefingEl = document.getElementById('homeAiBriefingText');
   if (!probPill && !briefingEl) return;
 
+  const lang = AppState.currentLang || 'en';
   const analytics = computeAiAnemiaAnalytics();
   const currCycle = AppState.cycles.find(c => c.isCurrent) || AppState.cycles[0];
   const cycleInfo = currCycle ? getCycleDayDetails(currCycle.startDate, currCycle.cycleLength, currCycle.periodDuration) : { phaseName: 'Menstrual Phase', cycleDay: 1 };
 
+  const phaseLabels = {
+    en: {
+      'Menstrual Phase': 'Menstrual Phase',
+      'Follicular Phase': 'Follicular Phase',
+      'Ovulation Phase': 'Ovulation Phase',
+      'Luteal Phase': 'Luteal Phase',
+      'Late Cycle': 'Late Cycle',
+      'Upcoming Cycle': 'Upcoming Cycle'
+    },
+    hi: {
+      'Menstrual Phase': 'मासिक धर्म चरण',
+      'Follicular Phase': 'फॉलिक्युलर चरण',
+      'Ovulation Phase': 'ओव्यूलेशन चरण',
+      'Luteal Phase': 'ल्यूटियल चरण',
+      'Late Cycle': 'देरी से चक्र',
+      'Upcoming Cycle': 'आगामी चक्र'
+    },
+    mr: {
+      'Menstrual Phase': 'मासिक पाळीचा टप्पा',
+      'Follicular Phase': 'फॉलिक्युलर टप्पा',
+      'Ovulation Phase': 'ओव्हुलेशन टप्पा',
+      'Luteal Phase': 'ल्युटियल टप्पा',
+      'Late Cycle': 'उशीर झालेले चक्र',
+      'Upcoming Cycle': 'आगामी चक्र'
+    }
+  };
+  const driverLabels = {
+    en: {
+      flow: 'Menstrual Blood Loss & Clots',
+      systemic: 'Fatigue, Dyspnea & Palpitations',
+      diet: 'Dietary Iron & Tannin Inhibition',
+      clinical: 'Pallor, Cold Extremities & Hair/Nails',
+      pica: 'Pica Craving Red Flag (Ice/Clay)',
+      medical: 'Prior Anemia & Physiological Load'
+    },
+    hi: {
+      flow: 'मासिक रक्तस्राव और थक्के',
+      systemic: 'थकान, सांस फूलना और धड़कन',
+      diet: 'आहार में आयरन और चाय/कॉफी का प्रभाव',
+      clinical: 'पीलापन, ठंडे हाथ-पैर और बाल झड़ना',
+      pica: 'पिका संकेत (बर्फ/मिट्टी की तलब)',
+      medical: 'पिछला एनीमिया और शारीरिक भार'
+    },
+    mr: {
+      flow: 'मासिक रक्तस्त्राव आणि गाठी',
+      systemic: 'थकवा, धाप लागणे आणि धडधड',
+      diet: 'आहारातील लोह आणि चहा/कॉफीचा अडथळा',
+      clinical: 'फिकटपणा, थंड हात-पाय आणि केस गळती',
+      pica: 'पिका लक्षण (बर्फ/माती खाण्याची इच्छा)',
+      medical: 'पूर्वीचा ॲनिमिया आणि शारीरिक ताण'
+    }
+  };
+
+  const localPhase = (phaseLabels[lang] && phaseLabels[lang][cycleInfo.phaseName]) || cycleInfo.phaseName;
+  const localDriver = (driverLabels[lang] && driverLabels[lang][analytics.topDriver.id]) || analytics.topDriver.label;
+
   if (probPill) {
-    probPill.textContent = `AI Risk: ${analytics.probability}%`;
+    const riskPrefix = lang === 'hi' ? 'AI जोखिम' : lang === 'mr' ? 'AI जोखीम' : 'AI Risk';
+    probPill.textContent = `${riskPrefix}: ${analytics.probability}%`;
     probPill.className = `score-pill-tag ${analytics.lastRisk === 'high' ? 'hmb' : analytics.lastRisk === 'medium' ? 'low' : 'normal'}`;
     if (analytics.lastRisk === 'medium') {
       probPill.style.background = '#FEF3C7';
@@ -5176,15 +5267,35 @@ function updateHomeAiCopilot() {
   }
 
   if (briefingEl) {
-    const phaseAdvice = cycleInfo.phaseName === 'Menstrual Phase'
-      ? `You're in your <strong>Menstrual Phase (Day ${cycleInfo.cycleDay})</strong> — prioritize iron replenishment + Vitamin C pairing to offset monthly blood loss.`
-      : cycleInfo.phaseName === 'Follicular Phase'
-        ? `You're in your <strong>Follicular Phase (Day ${cycleInfo.cycleDay})</strong> — ideal window to rebuild ferritin stores with iron-rich meals.`
-        : cycleInfo.phaseName === 'Ovulation Phase'
-          ? `You're in your <strong>Ovulation Phase (Day ${cycleInfo.cycleDay})</strong> — energy typically peaks; maintain steady hydration and iron absorption habits.`
-          : `You're in your <strong>${cycleInfo.phaseName} (Day ${cycleInfo.cycleDay})</strong> — support pre-menstrual energy and prepare iron reserves before your next period.`;
-
-    briefingEl.innerHTML = `${phaseAdvice} Current AI anemia estimate: <strong>${analytics.probability}% (${analytics.hbBand})</strong>, primary driver: <strong>${analytics.topDriver.label}</strong>.`;
+    let phaseAdvice = '';
+    if (lang === 'hi') {
+      phaseAdvice = cycleInfo.phaseName === 'Menstrual Phase'
+        ? `आप अभी <strong>${localPhase} (दिन ${cycleInfo.cycleDay})</strong> में हैं — मासिक रक्तहानि की भरपाई के लिए आयरन + विटामिन सी युक्त आहार लें।`
+        : cycleInfo.phaseName === 'Follicular Phase'
+          ? `आप <strong>${localPhase} (दिन ${cycleInfo.cycleDay})</strong> में हैं — यह आयरन और फेरिटिन भंडार को फिर से बढ़ाने का उत्तम समय है।`
+          : cycleInfo.phaseName === 'Ovulation Phase'
+            ? `आप <strong>${localPhase} (दिन ${cycleInfo.cycleDay})</strong> में हैं — ऊर्जा सामान्यतः उच्च रहती है; पानी और पौष्टिक आहार बनाए रखें।`
+            : `आप <strong>${localPhase} (दिन ${cycleInfo.cycleDay})</strong> में हैं — अगले चक्र से पहले थकान से बचने हेतु आयरन का स्तर संतुलित रखें।`;
+      briefingEl.innerHTML = `${phaseAdvice} वर्तमान AI अनुमान: <strong>${analytics.probability}% (${analytics.hbBand})</strong>, मुख्य कारक: <strong>${localDriver}</strong>।`;
+    } else if (lang === 'mr') {
+      phaseAdvice = cycleInfo.phaseName === 'Menstrual Phase'
+        ? `तुम्ही सध्या <strong>${localPhase} (दिवस ${cycleInfo.cycleDay})</strong> मध्ये आहात — रक्तस्त्रावाची भरपाई करण्यासाठी लोह आणि व्हिटॅमिन सी युक्त आहार घ्या.`
+        : cycleInfo.phaseName === 'Follicular Phase'
+          ? `तुम्ही <strong>${localPhase} (दिवस ${cycleInfo.cycleDay})</strong> मध्ये आहात — शरीरातील लोह व फेरिटिन साठा पुन्हा वाढवण्यासाठी हा उत्तम काळ आहे.`
+          : cycleInfo.phaseName === 'Ovulation Phase'
+            ? `तुम्ही <strong>${localPhase} (दिवस ${cycleInfo.cycleDay})</strong> मध्ये आहात — ऊर्जा पातळी चांगली असते; पाणी आणि सकस आहार चालू ठेवा.`
+            : `तुम्ही <strong>${localPhase} (दिवस ${cycleInfo.cycleDay})</strong> मध्ये आहात — पुढच्या पाळीपूर्वी थकवा टाळण्यासाठी लोहाचे प्रमाण जपा.`;
+      briefingEl.innerHTML = `${phaseAdvice} सध्याचा AI अंदाज: <strong>${analytics.probability}% (${analytics.hbBand})</strong>, मुख्य घटक: <strong>${localDriver}</strong>.`;
+    } else {
+      phaseAdvice = cycleInfo.phaseName === 'Menstrual Phase'
+        ? `You're in your <strong>${localPhase} (Day ${cycleInfo.cycleDay})</strong> — prioritize iron replenishment + Vitamin C pairing to offset monthly blood loss.`
+        : cycleInfo.phaseName === 'Follicular Phase'
+          ? `You're in your <strong>${localPhase} (Day ${cycleInfo.cycleDay})</strong> — ideal window to rebuild ferritin stores with iron-rich meals.`
+          : cycleInfo.phaseName === 'Ovulation Phase'
+            ? `You're in your <strong>${localPhase} (Day ${cycleInfo.cycleDay})</strong> — energy typically peaks; maintain steady hydration and iron absorption habits.`
+            : `You're in your <strong>${localPhase} (Day ${cycleInfo.cycleDay})</strong> — support pre-menstrual energy and prepare iron reserves before your next period.`;
+      briefingEl.innerHTML = `${phaseAdvice} Current AI anemia estimate: <strong>${analytics.probability}% (${analytics.hbBand})</strong>, primary driver: <strong>${localDriver}</strong>.`;
+    }
   }
 }
 
@@ -5192,31 +5303,88 @@ function answerHomeAiQuestion(query) {
   const box = document.getElementById('homeAiAnswerBox');
   if (!box) return;
 
+  AppState.lastAiQuery = query;
+  const lang = AppState.currentLang || 'en';
   const analytics = computeAiAnemiaAnalytics();
   const currCycle = AppState.cycles.find(c => c.isCurrent) || AppState.cycles[0];
   const cycleInfo = currCycle ? getCycleDayDetails(currCycle.startDate, currCycle.cycleLength, currCycle.periodDuration) : { phaseName: 'Menstrual Phase', cycleDay: 1 };
   const pbac = getLatestBleedingAssessment();
   const q = String(query || '').toLowerCase();
 
-  let title = 'AI Personalized Guidance';
+  const phaseMap = {
+    hi: { 'Menstrual Phase': 'मासिक धर्म चरण', 'Follicular Phase': 'फॉलिक्युलर चरण', 'Ovulation Phase': 'ओव्यूलेशन चरण', 'Luteal Phase': 'ल्यूटियल चरण', 'Late Cycle': 'देरी से चक्र', 'Upcoming Cycle': 'आगामी चक्र' },
+    mr: { 'Menstrual Phase': 'मासिक पाळीचा टप्पा', 'Follicular Phase': 'फॉलिक्युलर टप्पा', 'Ovulation Phase': 'ओव्हुलेशन टप्पा', 'Luteal Phase': 'ल्युटियल टप्पा', 'Late Cycle': 'उशीर झालेले चक्र', 'Upcoming Cycle': 'आगामी चक्र' }
+  };
+  const driverMap = {
+    hi: { flow: 'मासिक रक्तस्राव और थक्के', systemic: 'थकान व सांस फूलना', diet: 'आहार व चाय/कॉफी का प्रभाव', clinical: 'शारीरिक लक्षण', pica: 'पिका संकेत', medical: 'पिछला इतिहास' },
+    mr: { flow: 'मासिक रक्तस्त्राव आणि गाठी', systemic: 'थकवा व धाप लागणे', diet: 'आहार व चहा/कॉफी अडथळा', clinical: 'शारीरिक लक्षणे', pica: 'पिका लक्षण', medical: 'मागील इतिहास' }
+  };
+
+  const localPhase = (phaseMap[lang] && phaseMap[lang][cycleInfo.phaseName]) || cycleInfo.phaseName;
+  const localDriver = (driverMap[lang] && driverMap[lang][analytics.topDriver.id]) || analytics.topDriver.label;
+
+  const isFatigue = q === 'fatigue' || /tired|fatigue|dizzy|weak|थक|चक्कर|कमजोर|अशक्त|थकवा|भोवळ/.test(q);
+  const isCycle = q === 'cycle' || /flow|period|pbac|bleed|चक्र|पीरियड|मासिक|रक्तस्राव|पाळी|रक्तस्त्राव|फ्लो/.test(q);
+  const isFoods = q === 'foods' || (!isCycle && /food|diet|eat|iron|आहार|खाना|भोजन|डाइट|पालक|लोह|जेवण|अन्न|आयरन/.test(q));
+  const isHb = q === 'hb' || /test|blood|doctor|cbc|hb|हीमोग्लोबिन|हिमोग्लोबिन|जांच|चाचणी|डॉक्टर|रक्त/.test(q);
+
+  let title = '';
   let reply = '';
 
-  if (q === 'fatigue' || q.includes('tired') || q.includes('fatigue') || q.includes('dizzy') || q.includes('weak')) {
-    title = 'Fatigue & Oxygenation Analysis';
-    reply = `Your systemic oxygenation domain is at <strong>${analytics.domains[1].pct}%</strong> load with an estimated Hb band of <strong>${analytics.hbBand}</strong>. When ferritin/hemoglobin drops, tissues receive less oxygen, causing tiredness and lightheadedness. Rest, hydrate, and consider a CBC + Serum Ferritin blood check.`;
-  } else if (q === 'foods' || q.includes('food') || q.includes('diet') || q.includes('eat') || q.includes('iron')) {
-    title = 'AI Iron Nutrition Plan';
-    reply = `Combine non-heme iron sources (spinach, methi, dal, chana, black sesame, jaggery) with <strong>Vitamin C</strong> (lemon juice, amla, guava) at the same meal to boost absorption 2–3x. ${analytics.vegTanninPenalty ? 'Your profile flagged tea/coffee near meals — separate caffeine by 60+ minutes.' : 'Avoid tea or coffee within 1 hour of iron-rich meals.'}`;
-  } else if (q === 'hb' || q.includes('test') || q.includes('blood') || q.includes('doctor') || q.includes('cbc')) {
-    title = 'Hemoglobin Testing Recommendation';
-    reply = `With an AI probability of <strong>${analytics.probability}%</strong> (Est. Hb: <strong>${analytics.hbBand}</strong>), ${analytics.probability >= 55 ? 'a lab <strong>Complete Blood Count (CBC) & Serum Ferritin</strong> test is strongly advised soon.' : 'a routine screening Hb check at your next clinic visit can confirm your baseline.'}${analytics.picaFlag ? ' Because Pica cravings were flagged, prioritize getting checked.' : ''}`;
-  } else if (q === 'cycle' || q.includes('flow') || q.includes('period') || q.includes('pbac') || q.includes('bleed')) {
-    title = 'Cycle & Bleeding Correlation';
-    const pbacTxt = pbac ? `Your current PBAC score is <strong>${pbac.totalScore} / ${pbac.threshold} pts</strong> (~${Math.round(pbac.totalScore * 0.8)} mL est. loss).` : 'No PBAC cycle entries logged yet.';
-    reply = `You are on <strong>${cycleInfo.phaseName} (Day ${cycleInfo.cycleDay})</strong>. ${pbacTxt} Menstrual blood loss accounts for <strong>${analytics.domains[0].pct}%</strong> of your menstrual-domain risk load.`;
+  if (lang === 'hi') {
+    if (isFatigue) {
+      title = 'थकान और ऑक्सीजन विश्लेषण';
+      reply = `आपका सिस्टमिक ऑक्सीजन डोमेन <strong>${analytics.domains[1].pct}%</strong> भार पर है और अनुमानित Hb स्तर <strong>${analytics.hbBand}</strong> है। आयरन/फेरिटिन कम होने पर कोशिकाओं को कम ऑक्सीजन मिलती है, जिससे थकान व चक्कर आते हैं। पर्याप्त आराम करें और CBC व सीरम फेरिटिन जांच कराएं।`;
+    } else if (isFoods) {
+      title = 'AI आयरन पोषण योजना';
+      reply = `पालक, मेथी, दाल, चना, काले तिल और गुड़ को <strong>विटामिन सी</strong> (नींबू, आंवला, अमरूद) के साथ लें ताकि आयरन अवशोषण 2–3 गुना बढ़े। ${analytics.vegTanninPenalty ? 'आपकी प्रोफ़ाइल में भोजन के साथ चाय/कॉफी दर्ज है — कम से कम 1 घंटे का अंतर रखें।' : 'भोजन के तुरंत बाद चाय या कॉफी से बचें।'}`;
+    } else if (isHb) {
+      title = 'हीमोग्लोबिन (Hb) जांच सलाह';
+      reply = `आपकी AI जोखिम संभावना <strong>${analytics.probability}%</strong> (अनुमानित Hb: <strong>${analytics.hbBand}</strong>) है। ${analytics.probability >= 55 ? 'जल्द ही लैब में <strong>Complete Blood Count (CBC) और Serum Ferritin</strong> टेस्ट कराने की सलाह दी जाती है।' : 'नियमित जांच के लिए अगली क्लिनिक विजिट में Hb टेस्ट कराना उपयोगी रहेगा।'}${analytics.picaFlag ? ' पिका (बर्फ/मिट्टी की तलब) संकेत मिलने के कारण तुरंत जांच कराएं।' : ''}`;
+    } else if (isCycle) {
+      title = 'मासिक चक्र और रक्तस्राव संबंध';
+      const pbacTxt = pbac ? `आपका वर्तमान PBAC स्कोर <strong>${pbac.totalScore} / ${pbac.threshold} अंक</strong> (~${Math.round(pbac.totalScore * 0.8)} mL अनुमानित हानि) है।` : 'अभी तक कोई PBAC एंट्री दर्ज नहीं की गई है।';
+      reply = `आप <strong>${localPhase} (दिन ${cycleInfo.cycleDay})</strong> में हैं। ${pbacTxt} मासिक रक्तस्राव आपके इस डोमेन के <strong>${analytics.domains[0].pct}%</strong> जोखिम भार के लिए जिम्मेदार है।`;
+    } else {
+      title = 'फेमकेयर+ AI क्लिनिकल सारांश';
+      reply = `आपकी प्रोफ़ाइल के अनुसार: AI एनीमिया संभावना <strong>${analytics.probability}%</strong> (अनुमानित Hb: <strong>${analytics.hbBand}</strong>), मुख्य कारक <strong>${localDriver} (${analytics.topDriver.share}%)</strong> और वर्तमान चरण <strong>${localPhase}</strong> है। विस्तृत चार्ट के लिए <em>परिणाम व AI विश्लेषण देखें</em> खोलें।`;
+    }
+  } else if (lang === 'mr') {
+    if (isFatigue) {
+      title = 'थकवा आणि ऑक्सिजन विश्लेषण';
+      reply = `तुमचा सिस्टमिक ऑक्सिजन डोमेन भार <strong>${analytics.domains[1].pct}%</strong> असून अंदाजे Hb पातळी <strong>${analytics.hbBand}</strong> आहे. लोह/फेरिटिन कमी झाल्यावर पेशींना कमी ऑक्सिजन मिळतो, ज्यामुळे थकवा आणि चक्कर येऊ शकतात. पुरेशी विश्रांती घ्या आणि CBC व फेरिटिन चाचणी करा.`;
+    } else if (isFoods) {
+      title = 'AI आयर्न आहार योजना';
+      reply = `पालक, मेथी, डाळ, चणे, काळे तीळ आणि गूळ यांसोबत <strong>व्हिटॅमिन सी</strong> (लिंबू, आवळा, पेरू) घेतल्यास लोह शोषण 2–3 पटीने वाढते. ${analytics.vegTanninPenalty ? 'तुमच्या प्रोफाइलमध्ये जेवणासोबत चहा/कॉफी नोंदवली आहे — जेवणानंतर किमान 1 तासाचे अंतर ठेवा.' : 'जेवणानंतर लगेच चहा किंवा कॉफी पिणे टाळा.'}`;
+    } else if (isHb) {
+      title = 'हिमोग्लोबिन (Hb) चाचणी सल्ला';
+      reply = `तुमची AI जोखीम शक्यता <strong>${analytics.probability}%</strong> (अंदाजे Hb: <strong>${analytics.hbBand}</strong>) आहे. ${analytics.probability >= 55 ? 'लवकरच लॅबमधून <strong>Complete Blood Count (CBC) व Serum Ferritin</strong> चाचणी करून घेण्याचा सल्ला दिला जातो.' : 'नियमित तपासणीसाठी पुढील डॉक्टरी भेटीत Hb तपासणे उपयुक्त ठरेल.'}${analytics.picaFlag ? ' पिका लक्षण आढळल्यामुळे प्राधान्याने तपासणी करा.' : ''}`;
+    } else if (isCycle) {
+      title = 'मासिक चक्र आणि रक्तस्त्राव संबंध';
+      const pbacTxt = pbac ? `तुमचा सध्याचा PBAC गुणांक <strong>${pbac.totalScore} / ${pbac.threshold} गुण</strong> (~${Math.round(pbac.totalScore * 0.8)} mL अंदाजे रक्तस्त्राव) आहे.` : 'अद्याप PBAC नोंदी झालेल्या नाहीत.';
+      reply = `तुम्ही <strong>${localPhase} (दिवस ${cycleInfo.cycleDay})</strong> मध्ये आहात. ${pbacTxt} मासिक रक्तस्त्रावाचा या डोमेनमधील वाटा <strong>${analytics.domains[0].pct}%</strong> आहे.`;
+    } else {
+      title = 'फेमकेयर+ AI क्लिनिकल सारांश';
+      reply = `तुमच्या प्रोफाइलनुसार: AI ॲनिमिया शक्यता <strong>${analytics.probability}%</strong> (अंदाजे Hb: <strong>${analytics.hbBand}</strong>), मुख्य घटक <strong>${localDriver} (${analytics.topDriver.share}%)</strong> आणि सध्याचा टप्पा <strong>${localPhase}</strong> आहे. सविस्तर आलेखांसाठी <em>निकाल व AI विश्लेषण पहा</em> उघडा.`;
+    }
   } else {
-    title = 'FemCare+ AI Clinical Summary';
-    reply = `Based on your current profile: AI Anemia Probability is <strong>${analytics.probability}%</strong> (Est. Hb: <strong>${analytics.hbBand}</strong>), top contributor is <strong>${analytics.topDriver.label} (${analytics.topDriver.share}%)</strong>, and you are in <strong>${cycleInfo.phaseName}</strong>. Open <em>View Result &amp; AI Analytics</em> for the full interactive radar, drivers, and What-If simulator.`;
+    if (isFatigue) {
+      title = 'Fatigue & Oxygenation Analysis';
+      reply = `Your systemic oxygenation domain is at <strong>${analytics.domains[1].pct}%</strong> load with an estimated Hb band of <strong>${analytics.hbBand}</strong>. When ferritin/hemoglobin drops, tissues receive less oxygen, causing tiredness and lightheadedness. Rest, hydrate, and consider a CBC + Serum Ferritin blood check.`;
+    } else if (isFoods) {
+      title = 'AI Iron Nutrition Plan';
+      reply = `Combine non-heme iron sources (spinach, methi, dal, chana, black sesame, jaggery) with <strong>Vitamin C</strong> (lemon juice, amla, guava) at the same meal to boost absorption 2–3x. ${analytics.vegTanninPenalty ? 'Your profile flagged tea/coffee near meals — separate caffeine by 60+ minutes.' : 'Avoid tea or coffee within 1 hour of iron-rich meals.'}`;
+    } else if (isHb) {
+      title = 'Hemoglobin Testing Recommendation';
+      reply = `With an AI probability of <strong>${analytics.probability}%</strong> (Est. Hb: <strong>${analytics.hbBand}</strong>), ${analytics.probability >= 55 ? 'a lab <strong>Complete Blood Count (CBC) & Serum Ferritin</strong> test is strongly advised soon.' : 'a routine screening Hb check at your next clinic visit can confirm your baseline.'}${analytics.picaFlag ? ' Because Pica cravings were flagged, prioritize getting checked.' : ''}`;
+    } else if (isCycle) {
+      title = 'Cycle & Bleeding Correlation';
+      const pbacTxt = pbac ? `Your current PBAC score is <strong>${pbac.totalScore} / ${pbac.threshold} pts</strong> (~${Math.round(pbac.totalScore * 0.8)} mL est. loss).` : 'No PBAC cycle entries logged yet.';
+      reply = `You are on <strong>${localPhase} (Day ${cycleInfo.cycleDay})</strong>. ${pbacTxt} Menstrual blood loss accounts for <strong>${analytics.domains[0].pct}%</strong> of your menstrual-domain risk load.`;
+    } else {
+      title = 'FemCare+ AI Clinical Summary';
+      reply = `Based on your current profile: AI Anemia Probability is <strong>${analytics.probability}%</strong> (Est. Hb: <strong>${analytics.hbBand}</strong>), top contributor is <strong>${localDriver} (${analytics.topDriver.share}%)</strong>, and you are in <strong>${localPhase}</strong>. Open <em>View Result &amp; AI Analytics</em> for the full interactive radar, drivers, and What-If simulator.`;
+    }
   }
 
   box.style.display = 'block';
