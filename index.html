@@ -167,11 +167,25 @@
                 </div>
               </div>
 
-              <article class="app-card" style="background: #FAF5EE;">
-                <div class="card-eyebrow">💡 DAILY CLINICAL TIP</div>
-                <p style="font-size: 0.88rem; color: #55444D; line-height: 1.45;">
-                  Pair plant-based iron (spinach, legumes, jaggery) with <strong>Vitamin C</strong> (lemon, amla, citrus) to enhance non-heme iron absorption.
+              <article id="homeAiCopilotCard" class="app-card ai-copilot-card">
+                <div class="ai-copilot-head">
+                  <div class="card-eyebrow" style="color: var(--primary-wine); margin: 0;">✨ AI IRON &amp; CYCLE COPILOT</div>
+                  <span id="homeAiProbPill" class="score-pill-tag low">--</span>
+                </div>
+                <p id="homeAiBriefingText" style="font-size: 0.88rem; color: #3D2B33; line-height: 1.48; margin: 10px 0 12px 0;">
+                  Analyzing your cycle phase, bleeding logs, and screening risk profile...
                 </p>
+                <div class="ai-prompt-chips" id="homeAiPromptChips">
+                  <button type="button" class="ai-prompt-chip" data-q="fatigue">Why fatigue?</button>
+                  <button type="button" class="ai-prompt-chip" data-q="foods">Iron diet plan</button>
+                  <button type="button" class="ai-prompt-chip" data-q="hb">Do I need an Hb test?</button>
+                  <button type="button" class="ai-prompt-chip" data-q="cycle">Cycle &amp; iron link</button>
+                </div>
+                <div class="ai-chat-input-row">
+                  <input type="text" id="homeAiQuestionInput" class="ai-chat-input" placeholder="Ask FemCare+ AI about your symptoms, diet, or cycle..." />
+                  <button type="button" id="btnHomeAiAsk" class="ai-chat-send-btn">Ask AI</button>
+                </div>
+                <div id="homeAiAnswerBox" class="ai-answer-box" style="display: none;"></div>
               </article>
             </div>
           </div>
@@ -193,8 +207,13 @@
               <div id="stepTabC" class="step-tab" data-i18n="sectionC">C · Flow</div>
             </nav>
 
-            <div class="screening-progress-track" style="width: 100%; margin: 10px 0 20px 0;">
+            <div class="screening-progress-track" style="width: 100%; margin: 10px 0 12px 0;">
               <div id="screeningProgressFill" class="screening-progress-fill" style="width: 23%;"></div>
+            </div>
+
+            <div id="screeningAiLiveSignal" class="ai-live-signal-bar">
+              <span>🧠 <strong>AI Live Telemetry:</strong></span>
+              <span id="screeningAiSignalText">Evaluating profile &amp; symptoms as you answer...</span>
             </div>
 
             <div id="screeningQuestionCounter" class="question-counter">
@@ -372,6 +391,44 @@
             <button class="lang-chip" data-lang="mr">मराठी</button>
           </div>
 
+          <!-- AI Nutrition & Bioavailability Analyzer + Smart Guide Filter -->
+          <section id="infoAiAssistantCard" class="ai-info-card">
+            <div class="ai-info-grid">
+              <div class="ai-meal-analyzer">
+                <div class="card-eyebrow" style="color: var(--primary-wine); margin-bottom: 4px;">🥗 AI IRON ABSORPTION ANALYZER</div>
+                <h4 style="margin: 0 0 4px 0; font-size: 1.05rem; font-weight: 800;">Check Your Meal's Iron Bioavailability</h4>
+                <p style="margin: 0 0 10px 0; font-size: 0.82rem; color: var(--text-muted);">
+                  Tap items in your meal to see how enhancers (Vitamin C) and inhibitors (tannins/calcium) affect iron absorption:
+                </p>
+                <div id="aiMealChips" class="ai-meal-chips">
+                  <button type="button" class="ai-meal-chip active" data-food="spinach">🥬 Spinach / Greens</button>
+                  <button type="button" class="ai-meal-chip active" data-food="lentils">🍲 Dal / Legumes</button>
+                  <button type="button" class="ai-meal-chip" data-food="jaggery">🍯 Jaggery / Dates</button>
+                  <button type="button" class="ai-meal-chip" data-food="heme">🥚 Eggs / Fish / Meat</button>
+                  <button type="button" class="ai-meal-chip" data-food="vitc">🍋 Lemon / Amla / Citrus</button>
+                  <button type="button" class="ai-meal-chip" data-food="tea">☕ Tea / Coffee w/ meal</button>
+                  <button type="button" class="ai-meal-chip" data-food="milk">🥛 Milk / Curd w/ meal</button>
+                </div>
+                <div id="aiMealScoreResult" class="ai-meal-result-box"></div>
+              </div>
+
+              <div class="ai-guide-filter-box">
+                <div class="card-eyebrow" style="color: var(--primary-wine); margin-bottom: 4px;">🔎 AI SYMPTOM TOPIC FINDER</div>
+                <h4 style="margin: 0 0 4px 0; font-size: 1.05rem; font-weight: 800;">Filter Guides by What You're Experiencing</h4>
+                <p style="margin: 0 0 10px 0; font-size: 0.82rem; color: var(--text-muted);">
+                  Select a focus area to highlight the most relevant clinical guides below:
+                </p>
+                <div id="aiInfoFilterChips" class="ai-meal-chips">
+                  <button type="button" class="ai-filter-chip active" data-topic="all">All Guides</button>
+                  <button type="button" class="ai-filter-chip" data-topic="fatigue">Fatigue &amp; Hb Cutoffs</button>
+                  <button type="button" class="ai-filter-chip" data-topic="diet">Iron Diet &amp; Free IFA</button>
+                  <button type="button" class="ai-filter-chip" data-topic="bleeding">Heavy Flow &amp; Red Flags</button>
+                </div>
+                <div id="aiInfoRecommendationNote" class="ai-info-rec-note"></div>
+              </div>
+            </div>
+          </section>
+
           <div class="desktop-info-grid">
             <div>
               <div class="card-eyebrow" style="margin-top: 12px;" data-i18n="anemiaBasics">
@@ -486,6 +543,20 @@
               </button>
             </div>
           </div>
+
+          <!-- AI Cycle Intelligence & Iron Demand Curve -->
+          <section id="trackerAiSection" class="ai-tracker-card">
+            <div class="ai-chart-head">
+              <div>
+                <div class="card-eyebrow" style="color: var(--primary-wine);">✨ AI CYCLE &amp; IRON INTELLIGENCE</div>
+                <h3 style="margin: 2px 0 0 0; font-size: 1.15rem; font-weight: 800;">Phase Prediction, Ovulation Window &amp; Iron Demand Curve</h3>
+              </div>
+              <span id="trackerAiRegularityPill" class="score-pill-tag normal">Cycle Regularity: --</span>
+            </div>
+            <div id="trackerAiMetricsRow" class="ai-tracker-kpis"></div>
+            <div id="trackerAiPhaseChart" class="ai-tracker-chart-wrap"></div>
+            <div id="trackerAiGuidanceBox" class="ai-tracker-guidance"></div>
+          </section>
 
           <!-- SIMPLE ENTRY POINT: TRACK YOUR BLEEDING -->
           <article class="assess-banner-card" id="trackerPbacEntryCard">
@@ -781,6 +852,9 @@
                 <span id="gentleValidationMsg">You selected heavy bleeding but recorded no pads. Please check your answers before saving.</span>
               </div>
 
+              <!-- AI LIVE BLEEDING TELEMETRY -->
+              <div id="pbacAiLiveHint" class="ai-pbac-live-hint"></div>
+
               <!-- SAVE TODAY'S ENTRY (One prominent primary button) -->
               <div style="margin-top: 24px;">
                 <button id="btnSaveTodayBleeding" class="btn-primary" style="width: 100%; font-size: 1.05rem; padding: 15px 22px; font-weight: 700;">
@@ -929,6 +1003,9 @@
                     Your recorded score is below the selected heavy-bleeding screening threshold. This does not guarantee that your menstrual blood loss is normal.
                   </p>
                 </div>
+
+                <!-- E. AI DAILY BLEEDING ANALYTICS & BLOOD VOLUME CHART -->
+                <div id="pbacAiChartCard" class="ai-pbac-chart-box"></div>
 
                 <!-- ACTIONS -->
                 <div style="display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap;">
@@ -2484,6 +2561,8 @@ function initEventListeners() {
 
   setupLanguageSwitchers();
   setupInfoArticleClicks();
+  initHomeAiCopilot();
+  initInfoAiTools();
 }
 
 function getLocalDateString(d = new Date()) {
@@ -2523,9 +2602,15 @@ function renderScreen(screenName) {
   if (screenName === 'pbac' && DOM.navItems.pbac) DOM.navItems.pbac.classList.add('active');
   if (screenName === 'info' && DOM.navItems.info) DOM.navItems.info.classList.add('active');
 
+  if (screenName === 'home') {
+    updateHomeRiskCard();
+    updateHomeCycleCard();
+    updateHomeAiCopilot();
+  }
   if (screenName === 'result') renderResultScreen();
   if (screenName === 'tracker') renderTrackerScreen();
   if (screenName === 'pbac') renderPbacScreen();
+  if (screenName === 'info') renderAiMealScore();
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -2618,6 +2703,8 @@ function updateHomeRiskCard() {
   if (btnViewLastResult) {
     btnViewLastResult.style.display = hasScreened ? 'inline-flex' : 'none';
   }
+
+  updateHomeAiCopilot();
 }
 
 function setupLanguageSwitchers() {
@@ -3076,6 +3163,8 @@ function loadPbacDayData(assessment, dayIndex) {
   if (inputTampon) inputTampon.value = entry.tampons || '';
   const inputNotes = document.getElementById('inputDayNotes');
   if (inputNotes) inputNotes.value = entry.notes || '';
+
+  updatePbacAiLiveHint();
 }
 
 function selectFlowIntensity(intensity) {
@@ -3098,6 +3187,8 @@ function selectFlowIntensity(intensity) {
   // Hide gentle validation alert if flow changed from heavy
   const gentleAlert = document.getElementById('gentleValidationAlert');
   if (gentleAlert && intensity !== 'heavy') gentleAlert.style.display = 'none';
+
+  updatePbacAiLiveHint();
 }
 
 function updateClotChoiceUI(choice, smallCount = 0, largeCount = 0) {
@@ -3148,6 +3239,7 @@ function selectClotChoice(choice) {
   }
 
   updateClotChoiceUI(choice, entry.smallClots, entry.largeClots);
+  updatePbacAiLiveHint();
 }
 
 function updateFloodingChoiceUI(choice, floodCount = 0) {
@@ -3181,6 +3273,7 @@ function selectFloodingChoice(choice) {
   }
 
   updateFloodingChoiceUI(choice, entry.floodingEpisodes);
+  updatePbacAiLiveHint();
 }
 
 function setupPbacSteppers() {
@@ -3227,6 +3320,7 @@ function syncActiveDayField(field, value) {
       if (alertElem) alertElem.style.display = 'none';
     }
   }
+  updatePbacAiLiveHint();
 }
 
 function savePbacTodayEntry() {
@@ -3394,6 +3488,7 @@ function renderPbacSimpleSummary() {
 
   // Render Historical Comparisons
   renderPbacComparisonTable();
+  renderPbacAiChart();
 }
 
 function renderPbacComparisonTable() {
@@ -3835,6 +3930,8 @@ function renderTrackerScreen() {
       });
     }
   }
+
+  renderTrackerAiInsights();
 }
 
 // -----------------------------------------------------------------------------
@@ -4224,6 +4321,8 @@ function renderCurrentQuestion() {
   if (btnBack) {
     btnBack.style.visibility = qIndex === 0 ? 'hidden' : 'visible';
   }
+
+  updateScreeningAiLiveSignal();
 }
 
 function selectQuestionOption(questionId, optionIndex, points) {
@@ -4239,6 +4338,8 @@ function selectQuestionOption(questionId, optionIndex, points) {
       card.classList.toggle('selected', idx === optionIndex);
     });
   }
+
+  updateScreeningAiLiveSignal();
 }
 
 function nextQuestion() {
@@ -5017,6 +5118,480 @@ function renderAiSynthesisCard(analytics) {
       <p>${insights.join(' ')}</p>
     </div>
   `;
+}
+
+// -----------------------------------------------------------------------------
+// CROSS-TAB AI FEATURES (HOME COPILOT, SCREENING TELEMETRY, TRACKER, PBAC, INFO)
+// -----------------------------------------------------------------------------
+
+function initHomeAiCopilot() {
+  const chipsWrap = document.getElementById('homeAiPromptChips');
+  const btnAsk = document.getElementById('btnHomeAiAsk');
+  const inputEl = document.getElementById('homeAiQuestionInput');
+
+  if (chipsWrap) {
+    chipsWrap.querySelectorAll('.ai-prompt-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const topic = chip.getAttribute('data-q');
+        answerHomeAiQuestion(topic);
+      });
+    });
+  }
+
+  if (btnAsk && inputEl) {
+    btnAsk.addEventListener('click', () => {
+      const q = inputEl.value.trim();
+      if (q) answerHomeAiQuestion(q);
+    });
+    inputEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const q = inputEl.value.trim();
+        if (q) answerHomeAiQuestion(q);
+      }
+    });
+  }
+
+  updateHomeAiCopilot();
+}
+
+function updateHomeAiCopilot() {
+  const probPill = document.getElementById('homeAiProbPill');
+  const briefingEl = document.getElementById('homeAiBriefingText');
+  if (!probPill && !briefingEl) return;
+
+  const analytics = computeAiAnemiaAnalytics();
+  const currCycle = AppState.cycles.find(c => c.isCurrent) || AppState.cycles[0];
+  const cycleInfo = currCycle ? getCycleDayDetails(currCycle.startDate, currCycle.cycleLength, currCycle.periodDuration) : { phaseName: 'Menstrual Phase', cycleDay: 1 };
+
+  if (probPill) {
+    probPill.textContent = `AI Risk: ${analytics.probability}%`;
+    probPill.className = `score-pill-tag ${analytics.lastRisk === 'high' ? 'hmb' : analytics.lastRisk === 'medium' ? 'low' : 'normal'}`;
+    if (analytics.lastRisk === 'medium') {
+      probPill.style.background = '#FEF3C7';
+      probPill.style.color = '#B45309';
+    } else {
+      probPill.style.background = '';
+      probPill.style.color = '';
+    }
+  }
+
+  if (briefingEl) {
+    const phaseAdvice = cycleInfo.phaseName === 'Menstrual Phase'
+      ? `You're in your <strong>Menstrual Phase (Day ${cycleInfo.cycleDay})</strong> — prioritize iron replenishment + Vitamin C pairing to offset monthly blood loss.`
+      : cycleInfo.phaseName === 'Follicular Phase'
+        ? `You're in your <strong>Follicular Phase (Day ${cycleInfo.cycleDay})</strong> — ideal window to rebuild ferritin stores with iron-rich meals.`
+        : cycleInfo.phaseName === 'Ovulation Phase'
+          ? `You're in your <strong>Ovulation Phase (Day ${cycleInfo.cycleDay})</strong> — energy typically peaks; maintain steady hydration and iron absorption habits.`
+          : `You're in your <strong>${cycleInfo.phaseName} (Day ${cycleInfo.cycleDay})</strong> — support pre-menstrual energy and prepare iron reserves before your next period.`;
+
+    briefingEl.innerHTML = `${phaseAdvice} Current AI anemia estimate: <strong>${analytics.probability}% (${analytics.hbBand})</strong>, primary driver: <strong>${analytics.topDriver.label}</strong>.`;
+  }
+}
+
+function answerHomeAiQuestion(query) {
+  const box = document.getElementById('homeAiAnswerBox');
+  if (!box) return;
+
+  const analytics = computeAiAnemiaAnalytics();
+  const currCycle = AppState.cycles.find(c => c.isCurrent) || AppState.cycles[0];
+  const cycleInfo = currCycle ? getCycleDayDetails(currCycle.startDate, currCycle.cycleLength, currCycle.periodDuration) : { phaseName: 'Menstrual Phase', cycleDay: 1 };
+  const pbac = getLatestBleedingAssessment();
+  const q = String(query || '').toLowerCase();
+
+  let title = 'AI Personalized Guidance';
+  let reply = '';
+
+  if (q === 'fatigue' || q.includes('tired') || q.includes('fatigue') || q.includes('dizzy') || q.includes('weak')) {
+    title = 'Fatigue & Oxygenation Analysis';
+    reply = `Your systemic oxygenation domain is at <strong>${analytics.domains[1].pct}%</strong> load with an estimated Hb band of <strong>${analytics.hbBand}</strong>. When ferritin/hemoglobin drops, tissues receive less oxygen, causing tiredness and lightheadedness. Rest, hydrate, and consider a CBC + Serum Ferritin blood check.`;
+  } else if (q === 'foods' || q.includes('food') || q.includes('diet') || q.includes('eat') || q.includes('iron')) {
+    title = 'AI Iron Nutrition Plan';
+    reply = `Combine non-heme iron sources (spinach, methi, dal, chana, black sesame, jaggery) with <strong>Vitamin C</strong> (lemon juice, amla, guava) at the same meal to boost absorption 2–3x. ${analytics.vegTanninPenalty ? 'Your profile flagged tea/coffee near meals — separate caffeine by 60+ minutes.' : 'Avoid tea or coffee within 1 hour of iron-rich meals.'}`;
+  } else if (q === 'hb' || q.includes('test') || q.includes('blood') || q.includes('doctor') || q.includes('cbc')) {
+    title = 'Hemoglobin Testing Recommendation';
+    reply = `With an AI probability of <strong>${analytics.probability}%</strong> (Est. Hb: <strong>${analytics.hbBand}</strong>), ${analytics.probability >= 55 ? 'a lab <strong>Complete Blood Count (CBC) & Serum Ferritin</strong> test is strongly advised soon.' : 'a routine screening Hb check at your next clinic visit can confirm your baseline.'}${analytics.picaFlag ? ' Because Pica cravings were flagged, prioritize getting checked.' : ''}`;
+  } else if (q === 'cycle' || q.includes('flow') || q.includes('period') || q.includes('pbac') || q.includes('bleed')) {
+    title = 'Cycle & Bleeding Correlation';
+    const pbacTxt = pbac ? `Your current PBAC score is <strong>${pbac.totalScore} / ${pbac.threshold} pts</strong> (~${Math.round(pbac.totalScore * 0.8)} mL est. loss).` : 'No PBAC cycle entries logged yet.';
+    reply = `You are on <strong>${cycleInfo.phaseName} (Day ${cycleInfo.cycleDay})</strong>. ${pbacTxt} Menstrual blood loss accounts for <strong>${analytics.domains[0].pct}%</strong> of your menstrual-domain risk load.`;
+  } else {
+    title = 'FemCare+ AI Clinical Summary';
+    reply = `Based on your current profile: AI Anemia Probability is <strong>${analytics.probability}%</strong> (Est. Hb: <strong>${analytics.hbBand}</strong>), top contributor is <strong>${analytics.topDriver.label} (${analytics.topDriver.share}%)</strong>, and you are in <strong>${cycleInfo.phaseName}</strong>. Open <em>View Result &amp; AI Analytics</em> for the full interactive radar, drivers, and What-If simulator.`;
+  }
+
+  box.style.display = 'block';
+  box.innerHTML = `<div class="ai-ans-title">✨ ${title}</div><p>${reply}</p>`;
+}
+
+function updateScreeningAiLiveSignal() {
+  const bar = document.getElementById('screeningAiLiveSignal');
+  const txt = document.getElementById('screeningAiSignalText');
+  if (!bar || !txt) return;
+
+  const answers = AppState.screening.answers || {};
+  const keys = Object.keys(answers);
+  if (keys.length === 0) {
+    bar.className = 'ai-live-signal-bar';
+    txt.innerHTML = 'Evaluating profile, symptoms &amp; flow signals as you answer...';
+    return;
+  }
+
+  let score = 0;
+  const flags = [];
+  keys.forEach(k => { score += answers[k].points || 0; });
+  if (answers.q16 && answers.q16.points >= 2) flags.push('Pica Signal');
+  if (['q20', 'q21', 'q22', 'q23', 'q24', 'q25'].some(id => answers[id] && answers[id].points >= 3)) flags.push('Heavy Flow');
+  if (['q9', 'q10', 'q11', 'q18'].some(id => answers[id] && answers[id].points >= 3)) flags.push('Systemic Fatigue/O₂');
+  if (answers.q2 && answers.q2.points >= 2 && answers.q4 && answers.q4.points >= 2) flags.push('Absorption Gap');
+
+  let level = 'Low';
+  let cls = 'low';
+  if (score >= 20 || flags.includes('Pica Signal')) { level = 'Elevated'; cls = 'high'; }
+  else if (score >= 8 || flags.length >= 1) { level = 'Moderate'; cls = 'medium'; }
+
+  bar.className = `ai-live-signal-bar ${cls}`;
+  txt.innerHTML = `Signal: <strong>${level}</strong> (${score} pts across ${keys.length}/26) ${flags.length ? '· Flags: <strong>' + flags.join(', ') + '</strong>' : '· No major red flags yet'}`;
+}
+
+function renderTrackerAiInsights() {
+  const metricsEl = document.getElementById('trackerAiMetricsRow');
+  const chartEl = document.getElementById('trackerAiPhaseChart');
+  const guideEl = document.getElementById('trackerAiGuidanceBox');
+  const regPill = document.getElementById('trackerAiRegularityPill');
+  if (!metricsEl || !chartEl) return;
+
+  const currCycle = AppState.cycles.find(c => c.isCurrent) || AppState.cycles[0];
+  if (!currCycle) return;
+
+  const cycleLen = Number(currCycle.cycleLength || 28);
+  const periodDur = Number(currCycle.periodDuration || 5);
+  const info = getCycleDayDetails(currCycle.startDate, cycleLen, periodDur);
+
+  // Predicted next period & ovulation
+  let nextPeriodStr = '--';
+  let ovulationStr = '--';
+  let daysUntilNext = Math.max(0, cycleLen - info.rawCycleDay + 1);
+  try {
+    const parts = currCycle.startDate.split('-');
+    const startObj = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+    const nextObj = new Date(startObj);
+    nextObj.setDate(startObj.getDate() + cycleLen);
+    nextPeriodStr = nextObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+
+    const ovStart = new Date(startObj);
+    ovStart.setDate(startObj.getDate() + Math.max(10, cycleLen - 16));
+    const ovEnd = new Date(startObj);
+    ovEnd.setDate(startObj.getDate() + Math.max(13, cycleLen - 12));
+    ovulationStr = `${ovStart.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} – ${ovEnd.toLocaleDateString('en-US', { day: 'numeric' })}`;
+  } catch (e) {}
+
+  // Regularity from logged cycles
+  const lengths = AppState.cycles.map(c => Number(c.cycleLength || 28));
+  const avgLen = Math.round(lengths.reduce((a, b) => a + b, 0) / lengths.length);
+  const variance = lengths.reduce((acc, l) => acc + Math.abs(l - avgLen), 0) / lengths.length;
+  const regularity = Math.max(68, Math.min(98, Math.round(96 - variance * 4)));
+
+  if (regPill) {
+    regPill.textContent = `Regularity: ${regularity}%`;
+    regPill.className = `score-pill-tag ${regularity >= 85 ? 'normal' : 'low'}`;
+  }
+
+  metricsEl.innerHTML = `
+    <div class="ai-tracker-kpi">
+      <span>NEXT PREDICTED PERIOD</span>
+      <strong>${nextPeriodStr}</strong>
+      <small>${daysUntilNext === 0 ? 'Expected today/soon' : `In ~${daysUntilNext} days`}</small>
+    </div>
+    <div class="ai-tracker-kpi">
+      <span>OVULATION WINDOW</span>
+      <strong>${ovulationStr}</strong>
+      <small>Est. ~Day ${Math.max(11, cycleLen - 14)}</small>
+    </div>
+    <div class="ai-tracker-kpi">
+      <span>AVG CYCLE / PERIOD</span>
+      <strong>${avgLen}d / ${periodDur}d</strong>
+      <small>${AppState.cycles.length} tracked cycle(s)</small>
+    </div>
+  `;
+
+  // SVG 28-day Phase, Energy & Iron Demand Curve
+  const w = 520, h = 135;
+  const padL = 24, padR = 14;
+  const plotW = w - padL - padR;
+  const dayToX = (d) => padL + ((Math.min(cycleLen, Math.max(1, d)) - 1) / Math.max(1, cycleLen - 1)) * plotW;
+
+  // Build smooth curves for Energy (peaks near ovulation) & Iron Demand (peaks during menstruation)
+  let energyPts = [];
+  let ironPts = [];
+  for (let d = 1; d <= cycleLen; d++) {
+    const x = dayToX(d);
+    const ovDay = Math.max(10, cycleLen - 14);
+    const eNorm = d <= periodDur
+      ? 0.3 + 0.15 * (d / periodDur)
+      : d <= ovDay
+        ? 0.45 + 0.5 * ((d - periodDur) / Math.max(1, ovDay - periodDur))
+        : 0.95 - 0.55 * ((d - ovDay) / Math.max(1, cycleLen - ovDay));
+    const iNorm = d <= periodDur
+      ? 0.92 - 0.12 * ((d - 1) / Math.max(1, periodDur))
+      : d <= ovDay
+        ? 0.65 - 0.3 * ((d - periodDur) / Math.max(1, ovDay - periodDur))
+        : 0.35 + 0.3 * ((d - ovDay) / Math.max(1, cycleLen - ovDay));
+
+    energyPts.push(`${energyPts.length === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${(104 - eNorm * 72).toFixed(1)}`);
+    ironPts.push(`${ironPts.length === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${(104 - iNorm * 72).toFixed(1)}`);
+  }
+
+  const curDayClamped = Math.min(cycleLen, Math.max(1, info.cycleDay));
+  const curX = dayToX(curDayClamped);
+  const periodEndX = dayToX(Math.min(cycleLen, periodDur));
+
+  chartEl.innerHTML = `
+    <div class="ai-traj-head" style="margin-bottom: 6px;">
+      <span>📊 Cycle Phase Curve: Iron Demand vs. Expected Energy</span>
+      <span class="ai-traj-legend">
+        <i style="background:#8E1E46;"></i> Iron Demand
+        <i style="background:#0F766E; margin-left:8px;"></i> Energy Level
+      </span>
+    </div>
+    <svg viewBox="0 0 ${w} ${h}" class="ai-tracker-svg" role="img" aria-label="Cycle Phase Iron Demand and Energy Chart">
+      <!-- Menstrual zone highlight -->
+      <rect x="${padL}" y="16" width="${Math.max(18, periodEndX - padL).toFixed(1)}" height="88" rx="6" fill="rgba(142, 30, 70, 0.08)" />
+      <line x1="${padL}" y1="104" x2="${w - padR}" y2="104" stroke="#E5DCD8" stroke-width="1" />
+      <path d="${energyPts.join(' ')}" fill="none" stroke="#0F766E" stroke-width="2.5" stroke-linecap="round" />
+      <path d="${ironPts.join(' ')}" fill="none" stroke="#8E1E46" stroke-width="2.5" stroke-linecap="round" />
+      <!-- Current day marker -->
+      <line x1="${curX.toFixed(1)}" y1="12" x2="${curX.toFixed(1)}" y2="104" stroke="#24131B" stroke-width="1.5" stroke-dasharray="3 3" />
+      <circle cx="${curX.toFixed(1)}" cy="22" r="4" fill="#24131B" />
+      <text x="${Math.min(w - 42, Math.max(40, curX)).toFixed(1)}" y="11" text-anchor="middle" font-size="9.5" font-weight="800" fill="#24131B">Day ${curDayClamped} (Today)</text>
+      <text x="${padL + 4}" y="122" font-size="9" font-weight="700" fill="#8E1E46">Menstrual</text>
+      <text x="${dayToX(Math.round(cycleLen * 0.34)).toFixed(1)}" y="122" text-anchor="middle" font-size="9" fill="#73626A">Follicular</text>
+      <text x="${dayToX(Math.max(10, cycleLen - 14)).toFixed(1)}" y="122" text-anchor="middle" font-size="9" font-weight="700" fill="#0F766E">Ovulation</text>
+      <text x="${dayToX(Math.round(cycleLen * 0.82)).toFixed(1)}" y="122" text-anchor="middle" font-size="9" fill="#73626A">Luteal</text>
+    </svg>
+  `;
+
+  if (guideEl) {
+    const phaseMsg = info.phaseName === 'Menstrual Phase'
+      ? 'Iron demand is highest during active bleeding. Pair iron-rich meals with Vitamin C and log daily pads in the PBAC detector.'
+      : info.phaseName === 'Follicular Phase'
+        ? 'Your body is rebuilding red blood cells and iron stores post-period. Focus on protein, folate, and leafy greens.'
+        : info.phaseName === 'Ovulation Phase'
+          ? 'Estrogen and energy typically peak. Keep hydration high and avoid tea/coffee immediately after meals.'
+          : 'Progesterone rises in the Luteal Phase. Steady magnesium, iron, and B-vitamins help prevent pre-menstrual fatigue.';
+    guideEl.innerHTML = `<strong>🧠 AI Phase Insight (${info.phaseName}):</strong> ${phaseMsg}`;
+  }
+}
+
+function updatePbacAiLiveHint() {
+  const hintEl = document.getElementById('pbacAiLiveHint');
+  if (!hintEl) return;
+
+  const assessment = AppState.pbacAssessments[AppState.currentCycleId];
+  if (!assessment) return;
+
+  const entry = assessment.entries.find(e => e.dayIndex === AppState.currentPbacDayIndex);
+  if (!entry) return;
+
+  const daily = calculateDailyScore(entry);
+  const estMl = Math.round(daily.totalDailyScore * 0.8);
+  const cycleCalc = calculateAssessmentTotal(assessment.entries);
+
+  let statusClass = 'normal';
+  let aiNote = 'Light-to-moderate daily bleeding pattern.';
+  if (entry.floodingEpisodes > 0 || entry.soakedPads >= 2 || daily.totalDailyScore >= 40) {
+    statusClass = 'high';
+    aiNote = 'High-intensity bleeding day detected — hydrate well and watch for dizziness or soaking <2h.';
+  } else if (daily.totalDailyScore >= 15 || entry.largeClots > 0) {
+    statusClass = 'medium';
+    aiNote = 'Elevated flow/clot load today — counts toward HMB screening threshold.';
+  } else if (daily.totalDailyScore === 0) {
+    aiNote = 'Select flow intensity and pad counts above for real-time AI blood-loss telemetry.';
+  }
+
+  hintEl.className = `ai-pbac-live-hint ${statusClass}`;
+  hintEl.innerHTML = `
+    <div>
+      <strong>✨ AI Live Day ${entry.dayIndex} Telemetry:</strong> ${daily.totalDailyScore} pts (~${estMl} mL est. loss) · Cycle total: <strong>${cycleCalc.totalScore} / ${assessment.selectedHmbThreshold} pts</strong>
+    </div>
+    <div style="font-size: 0.78rem; margin-top: 2px; opacity: 0.92;">${aiNote}</div>
+  `;
+}
+
+function renderPbacAiChart() {
+  const container = document.getElementById('pbacAiChartCard');
+  if (!container) return;
+
+  const assessment = AppState.pbacAssessments[AppState.currentCycleId] || ensureActiveAssessment();
+  const entries = assessment.entries || [];
+  const calc = calculateAssessmentTotal(entries);
+  const threshold = assessment.selectedHmbThreshold || 100;
+  const estMl = Math.round(calc.totalScore * 0.8);
+
+  const dayScores = entries.map(e => {
+    const d = calculateDailyScore(e);
+    return {
+      dayIndex: e.dayIndex,
+      padPts: d.padScore,
+      extraPts: d.clotScore + d.floodingScore,
+      total: d.totalDailyScore
+    };
+  });
+
+  const maxDay = Math.max(25, ...dayScores.map(d => d.total));
+  const peakDay = dayScores.reduce((best, d) => (d.total > best.total ? d : best), { dayIndex: 1, total: 0 });
+
+  let patternLabel = 'No Bleeding Logged Yet';
+  if (calc.totalScore >= threshold) patternLabel = 'HMB Positive Surge';
+  else if (peakDay.total >= 30) patternLabel = 'Single-Day Peak Pattern';
+  else if (calc.totalScore > 0) patternLabel = 'Balanced Taper Profile';
+
+  const w = 500, h = 155;
+  const padL = 34, padR = 16, padT = 18, padB = 26;
+  const plotW = w - padL - padR;
+  const plotH = h - padT - padB;
+  const count = Math.max(1, dayScores.length);
+  const slotW = plotW / count;
+  const barW = Math.min(34, slotW * 0.55);
+
+  const barsHtml = dayScores.map((d, idx) => {
+    const xCenter = padL + slotW * (idx + 0.5);
+    const barX = xCenter - barW / 2;
+    const totalH = (d.total / maxDay) * plotH;
+    const padH = (d.padPts / maxDay) * plotH;
+    const extraH = Math.max(0, totalH - padH);
+    const padY = padT + plotH - padH;
+    const extraY = padY - extraH;
+
+    return `
+      <rect x="${barX.toFixed(1)}" y="${padY.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(2, padH).toFixed(1)}" rx="4" fill="#8E1E46">
+        <title>Day ${d.dayIndex}: ${d.padPts} pad pts</title>
+      </rect>
+      ${extraH > 0 ? `<rect x="${barX.toFixed(1)}" y="${extraY.toFixed(1)}" width="${barW.toFixed(1)}" height="${extraH.toFixed(1)}" rx="3" fill="#F59E0B"><title>Day ${d.dayIndex}: ${d.extraPts} clot/flooding pts</title></rect>` : ''}
+      <text x="${xCenter.toFixed(1)}" y="${(padT + plotH - totalH - 4).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#24131B">${d.total}</text>
+      <text x="${xCenter.toFixed(1)}" y="${h - 8}" text-anchor="middle" font-size="9.5" font-weight="600" fill="#73626A">D${d.dayIndex}</text>
+    `;
+  }).join('');
+
+  container.innerHTML = `
+    <div class="ai-chart-head" style="margin-bottom: 10px;">
+      <div>
+        <div class="card-eyebrow" style="color: var(--primary-wine);">✨ AI BLEEDING ANALYTICS &amp; VOLUME ESTIMATE</div>
+        <h4 style="margin: 2px 0 0 0; font-size: 1.02rem; font-weight: 800;">Daily Bleeding Profile &amp; Clot/Flooding Breakdown</h4>
+      </div>
+      <span class="score-pill-tag ${calc.totalScore >= threshold ? 'hmb' : 'normal'}">${patternLabel}</span>
+    </div>
+    <div class="ai-pbac-mini-stats">
+      <div><span>Est. Blood Loss:</span> <strong>~${estMl} mL</strong> <small>(FIGO HMB &gt; 80 mL)</small></div>
+      <div><span>Peak Day:</span> <strong>Day ${peakDay.dayIndex} (${peakDay.total} pts)</strong></div>
+      <div><span>Pads vs Clots/Flood:</span> <strong>${calc.percentages.pads}% / ${calc.percentages.clots + calc.percentages.flooding}%</strong></div>
+    </div>
+    <svg viewBox="0 0 ${w} ${h}" class="ai-pbac-svg" role="img" aria-label="Daily PBAC Bleeding Profile Chart">
+      <line x1="${padL}" y1="${padT + plotH}" x2="${w - padR}" y2="${padT + plotH}" stroke="#E5DCD8" stroke-width="1" />
+      <text x="${padL - 6}" y="${padT + 6}" text-anchor="end" font-size="8.5" fill="#9C8C94">${maxDay}</text>
+      <text x="${padL - 6}" y="${padT + plotH}" text-anchor="end" font-size="8.5" fill="#9C8C94">0</text>
+      ${barsHtml}
+    </svg>
+    <div class="ai-traj-legend" style="margin-top: 4px;">
+      <i style="background:#8E1E46;"></i> Pad Staining Score
+      <i style="background:#F59E0B; margin-left:10px;"></i> Clots &amp; Flooding Score
+    </div>
+  `;
+}
+
+function initInfoAiTools() {
+  const mealWrap = document.getElementById('aiMealChips');
+  if (mealWrap) {
+    mealWrap.querySelectorAll('.ai-meal-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.classList.toggle('active');
+        renderAiMealScore();
+      });
+    });
+  }
+
+  const filterWrap = document.getElementById('aiInfoFilterChips');
+  if (filterWrap) {
+    filterWrap.querySelectorAll('.ai-filter-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterWrap.querySelectorAll('.ai-filter-chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        filterInfoGuides(btn.getAttribute('data-topic') || 'all');
+      });
+    });
+  }
+
+  renderAiMealScore();
+  filterInfoGuides('all');
+}
+
+function renderAiMealScore() {
+  const mealWrap = document.getElementById('aiMealChips');
+  const resEl = document.getElementById('aiMealScoreResult');
+  if (!mealWrap || !resEl) return;
+
+  const selected = [...mealWrap.querySelectorAll('.ai-meal-chip.active')].map(b => b.getAttribute('data-food'));
+  if (selected.length === 0) {
+    resEl.innerHTML = '<strong>Bioavailability: 0%</strong> — Select meal items above to analyze iron uptake.';
+    return;
+  }
+
+  let ironBase = 0;
+  if (selected.includes('spinach')) ironBase += 22;
+  if (selected.includes('lentils')) ironBase += 24;
+  if (selected.includes('jaggery')) ironBase += 16;
+  if (selected.includes('heme')) ironBase += 42;
+
+  let multiplier = 1.0;
+  if (selected.includes('vitc')) multiplier += 0.45;
+  if (selected.includes('tea')) multiplier -= 0.45;
+  if (selected.includes('milk')) multiplier -= 0.22;
+  multiplier = Math.max(0.25, Math.min(1.5, multiplier));
+
+  const score = ironBase === 0 ? 10 : Math.min(98, Math.max(8, Math.round(ironBase * multiplier)));
+  const tone = score >= 68 ? '#15803D' : score >= 40 ? '#B45309' : '#B91C1C';
+
+  let tip = 'Great combination for iron absorption!';
+  if (ironBase === 0) tip = 'Add an iron source (spinach, dal, jaggery, or eggs/meat) to build iron intake.';
+  else if (selected.includes('tea')) tip = 'Tannins in tea/coffee block non-heme iron by ~45% — move tea 1 hr after meals.';
+  else if (!selected.includes('vitc') && !selected.includes('heme')) tip = 'Add lemon or amla (Vitamin C) to boost plant-iron uptake by up to +45%.';
+  else if (selected.includes('milk')) tip = 'Calcium in milk/curd slightly competes with iron — spacing dairy helps.';
+
+  resEl.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
+      <span><strong>AI Iron Bioavailability Score:</strong></span>
+      <strong style="color:${tone}; font-size:1.05rem;">${score}%</strong>
+    </div>
+    <div class="ai-sec-track" style="margin-bottom:6px;"><div class="ai-sec-fill" style="width:${score}%; background:${tone};"></div></div>
+    <div style="font-size:0.78rem; color:#4C3C44;">${tip}</div>
+  `;
+}
+
+function filterInfoGuides(topic) {
+  const topicMap = {
+    all: ['severityBands', 'symptomChecklist', 'ironFoods', 'anemiaMukt', 'normalCycle', 'redFlags'],
+    fatigue: ['severityBands', 'symptomChecklist', 'anemiaMukt'],
+    diet: ['ironFoods', 'anemiaMukt'],
+    bleeding: ['normalCycle', 'redFlags', 'severityBands']
+  };
+  const allowed = topicMap[topic] || topicMap.all;
+
+  document.querySelectorAll('.info-item-card').forEach(card => {
+    const id = card.getAttribute('data-article-id');
+    const show = allowed.includes(id);
+    card.style.display = show ? 'flex' : 'none';
+  });
+
+  const noteEl = document.getElementById('aiInfoRecommendationNote');
+  if (noteEl) {
+    const analytics = computeAiAnemiaAnalytics();
+    noteEl.innerHTML = `✨ <strong>Recommended for you (${analytics.lastRisk.toUpperCase()} Risk):</strong> ${
+      analytics.lastRisk === 'high'
+        ? 'Start with <em>Red flags</em> and <em>What the severity bands mean</em>.'
+        : analytics.vegTanninPenalty
+          ? 'Check <em>Iron-rich foods &amp; absorption tips</em> to fix meal absorption gaps.'
+          : 'Explore <em>What counts as a normal cycle</em> and <em>Iron-rich foods</em>.'
+    }`;
+  }
 }
 
 function setupInfoArticleClicks() {

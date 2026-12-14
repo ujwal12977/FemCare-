@@ -3265,4 +3265,290 @@ body {
   line-height: 1.5;
 }
 
+/* ==========================================================================
+   CROSS-TAB AI COPILOT, TELEMETRY, TRACKER, PBAC & INFO WIDGETS
+   ========================================================================== */
+
+/* Home AI Copilot */
+.ai-copilot-card {
+  background: linear-gradient(155deg, #FFF9FB 0%, #FAF7F2 100%);
+  border: 1.5px solid #EBD4DC;
+}
+
+.ai-copilot-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ai-prompt-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.ai-prompt-chip {
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid #DFC7D0;
+  background: #FFFFFF;
+  color: var(--primary-wine);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.ai-prompt-chip:hover {
+  background: var(--wine-soft);
+  border-color: var(--primary-wine);
+}
+
+.ai-chat-input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.ai-chat-input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1.5px solid #E5DCD8;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  color: var(--text-main);
+  background: #FFFFFF;
+}
+
+.ai-chat-input:focus {
+  outline: none;
+  border-color: var(--primary-wine);
+}
+
+.ai-chat-send-btn {
+  padding: 9px 16px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--primary-wine);
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ai-chat-send-btn:hover {
+  background: var(--primary-hover);
+}
+
+.ai-answer-box {
+  margin-top: 12px;
+  background: #FFFFFF;
+  border-left: 3.5px solid var(--primary-wine);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: #3D2B33;
+  line-height: 1.45;
+  animation: fadeIn 0.25s ease;
+}
+
+.ai-ans-title {
+  font-weight: 800;
+  color: var(--primary-wine);
+  margin-bottom: 3px;
+  font-size: 0.82rem;
+}
+
+.ai-answer-box p {
+  margin: 0;
+}
+
+/* Screening Live Signal Telemetry */
+.ai-live-signal-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: #FAF7F2;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 8px 12px;
+  font-size: 0.78rem;
+  color: #4C3C44;
+  margin-bottom: 18px;
+}
+
+.ai-live-signal-bar.low { background: #F0FDF4; border-color: #BBF7D0; color: #166534; }
+.ai-live-signal-bar.medium { background: #FFFBEB; border-color: #FDE68A; color: #92400E; }
+.ai-live-signal-bar.high { background: #FEF2F2; border-color: #FECACA; color: #991B1B; }
+
+/* Info Hub AI Analyzer & Filter */
+.ai-info-card {
+  background: #FFFFFF;
+  border: 1.5px solid #EBD4DC;
+  border-radius: var(--radius-xl);
+  padding: 20px;
+  margin: 10px 0 18px 0;
+  box-shadow: var(--shadow-card);
+}
+
+.ai-info-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+@media (min-width: 860px) {
+  .ai-info-grid {
+    grid-template-columns: 1.3fr 1fr;
+  }
+}
+
+.ai-meal-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.ai-meal-chip, .ai-filter-chip {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid #E5DCD8;
+  background: #FAF7F2;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.ai-meal-chip.active, .ai-filter-chip.active {
+  background: var(--primary-wine);
+  border-color: var(--primary-wine);
+  color: #FFFFFF;
+}
+
+.ai-meal-result-box, .ai-info-rec-note {
+  background: #FAF7F2;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 11px 14px;
+  font-size: 0.82rem;
+  color: #3D2B33;
+}
+
+/* Period Tracker AI Section */
+.ai-tracker-card {
+  background: #FFFFFF;
+  border: 1.5px solid #EBD4DC;
+  border-radius: var(--radius-xl);
+  padding: 20px 22px;
+  margin: 18px 0;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ai-tracker-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.ai-tracker-kpi {
+  background: #FAF7F2;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ai-tracker-kpi span {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--text-light);
+}
+
+.ai-tracker-kpi strong {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--primary-wine);
+}
+
+.ai-tracker-kpi small {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.ai-tracker-chart-wrap {
+  background: #FFFDFB;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+}
+
+.ai-tracker-svg, .ai-pbac-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.ai-tracker-guidance {
+  background: #FFF7F9;
+  border-left: 3.5px solid var(--primary-wine);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: #3D2B33;
+}
+
+/* PBAC AI Live Hint & Summary Chart */
+.ai-pbac-live-hint {
+  margin-top: 16px;
+  padding: 12px 15px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background: #FAF7F2;
+  font-size: 0.83rem;
+  color: #3D2B33;
+}
+
+.ai-pbac-live-hint.normal { background: #F0FDF4; border-color: #BBF7D0; color: #166534; }
+.ai-pbac-live-hint.medium { background: #FFFBEB; border-color: #FCD34D; color: #92400E; }
+.ai-pbac-live-hint.high { background: #FEF2F2; border-color: #FECACA; color: #991B1B; }
+
+.ai-pbac-chart-box {
+  margin-top: 18px;
+  background: #FFFDFB;
+  border: 1.5px solid #EBD4DC;
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+}
+
+.ai-pbac-mini-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  background: #FAF7F2;
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
+  font-size: 0.82rem;
+  color: #3D2B33;
+  margin-bottom: 10px;
+}
+
+
 
